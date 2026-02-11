@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}Seasonal Guidance - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header -->
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="display-4 fw-bold text-success mb-3">Seasonal Wisdom</h1>
+                <p class="lead text-muted">
+                    Align your lifestyle with nature's rhythms (Ritucharya) and master your daily routine (Dinacharya).
+                </p>
+                <div class="badge bg-primary fs-6 mt-2">{{ current_month }}</div>
+            </div>
+        </div>
+
+        <!-- Current Season Highlight -->
+        {% if current_season %}
+        <div class="card border-0 shadow-lg overflow-hidden mb-5">
+            <div class="row g-0">
+                <div class="col-md-5 bg-success bg-opacity-10 d-flex align-items-center justify-content-center p-5">
+                    <div class="text-center">
+                        <i class="bi bi-sun display-1 text-success mb-3"></i>
+                        <h2 class="fw-bold text-success">Current Season</h2>
+                        <h3 class="display-6">{{ current_season.get_season_display }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body p-5">
+                        <h4 class="card-title fw-bold mb-3">What to expect</h4>
+                        <p class="card-text lead text-muted mb-4">
+                            {{ current_season.description|truncatewords:30 }}
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-droplet-half fs-4 text-primary me-3"></i>
+                                    <div>
+                                        <small class="text-muted text-uppercase fw-bold">Dominant Dosha</small>
+                                        <h6 class="mb-0">{{ current_season.get_dominant_dosha_display }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-basket fs-4 text-warning me-3"></i>
+                                    <div>
+                                        <small class="text-muted text-uppercase fw-bold">Focus Taste</small>
+                                        <h6 class="mb-0">{{ current_season.recommended_tastes|truncatechars:20 }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'seasonal_guidance:season_detail' current_season.season %}"
+                            class="btn btn-success btn-lg">
+                            View Full Seasonal Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center mb-5">
+            Seasonal data is currently being updated. Please check back soon!
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            <!-- All Seasons -->
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4"><i class="bi bi-calendar3 me-2 text-primary"></i>All Seasons</h3>
+                <div class="list-group shadow-sm">
+                    {% for season in all_seasons %}
+                    <a href="{% url 'seasonal_guidance:season_detail' season.season %}"
+                        class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center {% if season == current_season %}active{% endif %}">
+                        <div>
+                            <h5 class="mb-1 fw-bold">{{ season.get_season_display }}</h5>
+                            <small class="{% if season == current_season %}text-light{% else %}text-muted{% endif %}">
+                                {{ season.get_dominant_dosha_display }} Dosha
+                            </small>
+                        </div>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Daily Routines -->
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4"><i class="bi bi-clock-history me-2 text-warning"></i>Daily Routines</h3>
+                <div class="row g-3">
+                    {% for routine in all_routines %}
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    {% if routine.dosha == 'vata' %}
+                                    <span class="badge bg-info bg-opacity-10 text-info p-2 rounded-circle">
+                                        <i class="bi bi-wind fs-4"></i>
+                                    </span>
+                                    {% elif routine.dosha == 'pitta' %}
+                                    <span class="badge bg-danger bg-opacity-10 text-danger p-2 rounded-circle">
+                                        <i class="bi bi-fire fs-4"></i>
+                                    </span>
+                                    {% elif routine.dosha == 'kapha' %}
+                                    <span class="badge bg-success bg-opacity-10 text-success p-2 rounded-circle">
+                                        <i class="bi bi-water fs-4"></i>
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-secondary bg-opacity-10 text-dark p-2 rounded-circle">
+                                        <i class="bi bi-star fs-4"></i>
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <h5 class="card-title fw-bold">{{ routine.get_dosha_display }}</h5>
+                                <a href="{% url 'seasonal_guidance:routine_detail' routine.dosha %}"
+                                    class="btn btn-outline-dark btn-sm mt-2 stretched-link">
+                                    View Routine
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
+    }
+
+    .transition {
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

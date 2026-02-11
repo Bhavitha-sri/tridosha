@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Progress History - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4 align-items-center">
+            <div class="col">
+                <h1 class="display-5 fw-bold">Progress History</h1>
+                <p class="lead text-muted">Weekly summaries of your health journey.</p>
+            </div>
+            <div class="col-auto">
+                <a href="{% url 'progress_tracking:dashboard' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                {% if reports %}
+                <div class="list-group shadow-sm">
+                    {% for report in reports %}
+                    <a href="{% url 'progress_tracking:report_detail' report.id %}"
+                        class="list-group-item list-group-item-action p-4 border-0 mb-3 rounded hover-shadow transition">
+                        <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                            <h5 class="mb-1 fw-bold text-primary">
+                                <i class="bi bi-calendar-week me-2"></i>
+                                {{ report.report_start_date|date:"M d" }} - {{ report.report_end_date|date:"M d, Y" }}
+                            </h5>
+                            <small class="text-muted"><i class="bi bi-chevron-right"></i></small>
+                        </div>
+                        <p class="mb-1 text-muted">
+                            Generated on {{ report.generated_at|date:"F j, Y" }}
+                        </p>
+                        <div class="mt-2">
+                            <span class="badge bg-success bg-opacity-10 text-success me-2">
+                                Digestion: {{ report.avg_digestion_score|floatformat:1 }}/5
+                            </span>
+                            <span class="badge bg-info bg-opacity-10 text-info me-2">
+                                Energy: {{ report.avg_energy_level|floatformat:1 }}/5
+                            </span>
+                            <span class="badge bg-warning bg-opacity-10 text-warning">
+                                Mood: {{ report.avg_mood_score|floatformat:1 }}/5
+                            </span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-journal-x text-muted" style="font-size: 4rem;"></i>
+                    </div>
+                    <h3>No Reports Yet</h3>
+                    <p class="text-muted mb-4">Complete a weekly check-in to generate your first progress report.</p>
+                    <a href="{% url 'progress_tracking:weekly_checkin' %}" class="btn btn-primary btn-lg">
+                        Start Weekly Check-in
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-shadow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+    }
+
+    .transition {
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

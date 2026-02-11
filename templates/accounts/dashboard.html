@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <h1 class="display-5 fw-bold">Hello, {{ user.username|title }}! 👋</h1>
+                <p class="lead text-muted">Welcome to your wellness dashboard.</p>
+            </div>
+        </div>
+
+        <!-- Wellness Trends Chart -->
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-graph-up text-primary me-2"></i>Wellness Trends (Last
+                            14 Days)</h5>
+                        <div class="small text-muted">Your journey towards balance</div>
+                    </div>
+                    <div class="card-body">
+                        <div style="height: 300px;">
+                            <canvas id="mainWellnessChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Dosha Profile (Enhanced) -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                                <i class="bi bi-clipboard-pulse text-primary fs-4"></i>
+                            </div>
+                            <h4 class="mb-0 fw-bold">Wellness Profile</h4>
+                        </div>
+
+                        {% if latest_assessment %}
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="text-muted small">Primary Constitution:</span>
+                                <span
+                                    class="badge bg-{{ latest_assessment.primary_dosha_color|default:'primary' }} px-3 py-2">
+                                    {{ latest_assessment.primary_dosha|upper }}
+                                </span>
+                            </div>
+                            <p class="text-muted small mt-2">
+                                <i class="bi bi-calendar-event me-2"></i>Last assessed: {{
+                                latest_assessment.completed_at|date:"M d, Y" }}
+                            </p>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'dosha_assessment:quiz_results' latest_assessment.id %}"
+                                class="btn btn-primary">
+                                Full Wellness Analysis
+                            </a>
+                            <a href="{% url 'dosha_assessment:quiz_intro' %}"
+                                class="btn btn-sm btn-outline-secondary">Retake Quiz</a>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-3">
+                            <p class="text-muted mb-4">Start your journey by discovering your unique Ayurvedic
+                                constitution.</p>
+                            <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-primary w-100 py-2">
+                                Start Dosha Assessment
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Status -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
+                                <i class="bi bi-person text-success fs-4"></i>
+                            </div>
+                            <h4 class="mb-0">Your Profile</h4>
+                        </div>
+
+                        {% if has_profile %}
+                        <p class="text-success mb-3"><i class="bi bi-check-circle-fill me-2"></i>Profile Completed</p>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'diet_recommendations:dashboard' %}" class="btn btn-success">
+                                <i class="bi bi-basket me-2"></i>My Diet Plan
+                            </a>
+                            <a href="{% url 'meal_plans:dashboard' %}" class="btn btn-outline-success">
+                                <i class="bi bi-calendar-week me-2"></i>Meal Plan
+                            </a>
+                            <a href="{% url 'progress_tracking:dashboard' %}" class="btn btn-outline-primary">
+                                <i class="bi bi-graph-up me-2"></i>Track Progress
+                            </a>
+                            <a href="{% url 'shopping:dashboard' %}" class="btn btn-outline-success">
+                                <i class="bi bi-cart3 me-2"></i>Shopping List
+                            </a>
+                            <a href="{% url 'user_profiles:detail' %}" class="btn btn-outline-secondary">View
+                                Profile</a>
+                        </div>
+                        {% else %}
+                        <p class="text-muted mb-3">Set up your profile for better recommendations.</p>
+                        <a href="{% url 'user_profiles:setup' %}" class="btn btn-success w-100">Complete Profile</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning bg-opacity-10 p-3 rounded-circle me-3">
+                                <i class="bi bi-star text-warning fs-4"></i>
+                            </div>
+                            <h4 class="mb-0">Your Journey</h4>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="bi bi-fire text-danger me-2"></i>
+                                Current Streak: <strong>{{ current_streak|default:"0" }} days</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-journal-text text-primary me-2"></i>
+                                Total Logs: {{ total_logs|default:"0" }}
+                            </li>
+                            {% if recent_milestones %}
+                            <li class="mt-3">
+                                <small class="text-muted text-uppercase fw-bold">Recent Achievements</small>
+                                <ul class="list-unstyled mt-1 ps-3 border-start border-2">
+                                    {% for milestone in recent_milestones %}
+                                    <li class="mb-1 text-muted small">
+                                        <i class="bi bi-trophy text-warning me-1"></i> {{ milestone.title }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Routine & Next Meal Suggestions -->
+        <div class="row g-4 mb-4">
+            <!-- Next Meal Suggestion -->
+            <div class="col-lg-5">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-egg-fried text-warning me-2"></i>Ideal Next Meal: {{
+                            next_meal_type|title }}</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if suggested_recipe %}
+                        <div class="position-relative">
+                            {% if suggested_recipe.image %}
+                            <img src="{{ suggested_recipe.image.url }}" class="img-fluid"
+                                style="height: 200px; width: 100%; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center"
+                                style="height: 200px;">
+                                <i class="bi bi-cup-hot text-muted display-4"></i>
+                            </div>
+                            {% endif %}
+                            <div class="p-4">
+                                <h6 class="fw-bold">{{ suggested_recipe.name }}</h6>
+                                <p class="text-muted small mb-3">{{ suggested_recipe.description|truncatewords:12 }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-light text-dark border">{{ suggested_recipe.total_time_minutes
+                                        }} mins</span>
+                                    <a href="{% url 'recipes:recipe_detail' suggested_recipe.id %}"
+                                        class="btn btn-sm btn-primary">View Recipe</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="p-4 text-center">
+                            <p class="text-muted">No specific recommendation found. Check our recipe library!</p>
+                            <a href="{% url 'recipes:recipe_list' %}" class="btn btn-outline-primary">Explore
+                                Recipes</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Routine Checklist -->
+            <div class="col-lg-7">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history text-success me-2"></i>Dosha-Specific
+                            Routine</h5>
+                        {% if user_routine %}
+                        <span class="badge bg-success bg-opacity-10 text-success">For {{ user_routine.get_dosha_display
+                            }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-4">
+                        {% if user_routine %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex mb-3">
+                                    <div class="me-3 text-success"><i class="bi bi-sun fs-4"></i></div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Morning ({{ user_routine.wake_time_recommendation }})
+                                        </h6>
+                                        <p class="text-muted small mb-0">{{
+                                            user_routine.morning_rituals|truncatewords:10 }}</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <div class="me-3 text-info"><i class="bi bi-lightning-charge fs-4"></i></div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Exercise</h6>
+                                        <p class="text-muted small mb-0">{{
+                                            user_routine.morning_exercise|truncatewords:10 }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex mb-3">
+                                    <div class="me-3 text-warning"><i class="bi bi-cup-straw fs-4"></i></div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Hydration</h6>
+                                        <p class="text-muted small mb-0">{{
+                                            user_routine.water_drinking_times|truncatewords:10 }}</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <div class="me-3 text-primary"><i class="bi bi-moon-stars fs-4"></i></div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Rest ({{ user_routine.sleep_time_recommendation }})
+                                        </h6>
+                                        <p class="text-muted small mb-0">{{
+                                            user_routine.evening_activities|truncatewords:10 }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <a href="{% url 'seasonal_guidance:routine_detail' user_routine.id %}"
+                                class="btn btn-sm btn-outline-success w-100">View Full Daily Schedule</a>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">Take the assessment to see your personalized routine.</p>
+                        <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-outline-primary">Take
+                            Assessment</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Guidance -->
+        {% if current_season %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm overflow-hidden"
+                    style="background: linear-gradient(135deg, #198754 0%, #20c997 100%); color: white;">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h3 class="fw-bold mb-2"><i class="bi bi-flower1 me-2"></i>{{
+                                    current_season.get_season_display }} Guidance</h3>
+                                <p class="mb-3 opacity-90">{{ current_season.description|truncatewords:30 }}</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-white text-dark"><i
+                                            class="bi bi-check2-circle me-1 text-success"></i>Favor: {{
+                                        current_season.foods_to_favor|truncatechars:40 }}</span>
+                                    <span class="badge bg-danger text-white"><i class="bi bi-x-circle me-1"></i>Avoid:
+                                        {{ current_season.foods_to_avoid|truncatechars:40 }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                <a href="{% url 'seasonal_guidance:season_detail' current_season.id %}"
+                                    class="btn btn-light px-4 shadow-sm">
+                                    Full Seasonal Guide <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Assessments Table (if multiple) -->
+        {% if total_assessments > 1 %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0">Assessment History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Primary Dosha</th>
+                                        <th>Secondary Dosha</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for assessment in assessments_history %}
+                                    <tr>
+                                        <td>{{ assessment.completed_at|date:"M d, Y" }}</td>
+                                        <td><span
+                                                class="badge bg-{{ assessment.primary_dosha_color|default:'primary' }}">{{
+                                                assessment.primary_dosha|title }}</span></td>
+                                        <td>{{ assessment.secondary_dosha|title|default:"-" }}</td>
+                                        <td><a href="{% url 'dosha_assessment:quiz_results' assessment.id %}"
+                                                class="btn btn-sm btn-light">View</a></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{ chart_labels|json_script:"main-chart-labels" }}
+{{ energy_data|json_script:"main-energy-data" }}
+{{ digestion_data|json_script:"main-digestion-data" }}
+{{ mood_data|json_script:"main-mood-data" }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('mainWellnessChart')?.getContext('2d');
+        if (!ctx) return;
+
+        const labels = JSON.parse(document.getElementById('main-chart-labels').textContent);
+        const energyData = JSON.parse(document.getElementById('main-energy-data').textContent);
+        const digestionData = JSON.parse(document.getElementById('main-digestion-data').textContent);
+        const moodData = JSON.parse(document.getElementById('main-mood-data').textContent);
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Energy',
+                        data: energyData,
+                        borderColor: '#ffc107',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        spanGaps: true
+                    },
+                    {
+                        label: 'Digestion',
+                        data: digestionData,
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        spanGaps: true
+                    },
+                    {
+                        label: 'Mood',
+                        data: moodData,
+                        borderColor: '#198754',
+                        backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        spanGaps: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5,
+                        ticks: { stepSize: 1 },
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

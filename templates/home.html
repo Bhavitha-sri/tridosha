@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Tridosha Ayurvedic Diet{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient py-5"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; background-color: lightgreen;">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Discover Your Perfect Diet</h1>
+                <p class="lead mb-4">
+                    Personalized Ayurvedic diet recommendations based on your unique dosha profile.
+                    Balance your Vata, Pitta, and Kapha for optimal health and wellness.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-light btn-lg px-4">
+                        Take Dosha Quiz
+                    </a>
+                    <a href="#learn-more" class="btn btn-outline-light btn-lg px-4">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="p-4">
+                    <h3 class="mb-3">🌿 Three Doshas</h3>
+                    <div class="d-flex justify-content-around mt-4">
+                        <div>
+                            <h1 class="display-1">💨</h1>
+                            <h5>Vata</h5>
+                            <p class="small">Air & Space</p>
+                        </div>
+                        <div>
+                            <h1 class="display-1">🔥</h1>
+                            <h5>Pitta</h5>
+                            <p class="small">Fire & Water</p>
+                        </div>
+                        <div>
+                            <h1 class="display-1">🌊</h1>
+                            <h5>Kapha</h5>
+                            <p class="small">Earth & Water</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="learn-more" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">How Tridosha Helps You</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">📋</div>
+                        <h4 class="card-title">Personalized Assessment</h4>
+                        <p class="card-text">
+                            Take our comprehensive dosha quiz to understand your unique body-mind constitution
+                            and current imbalances.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">🥗</div>
+                        <h4 class="card-title">Custom Diet Plans</h4>
+                        <p class="card-text">
+                            Get tailored meal plans with foods to favor, limit, and avoid based on your dosha,
+                            season, and health goals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">📊</div>
+                        <h4 class="card-title">Track Progress</h4>
+                        <p class="card-text">
+                            Monitor your symptoms, energy levels, digestion, and overall well-being to see
+                            how your diet impacts your health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">📖</div>
+                        <h4 class="card-title">Recipe Library</h4>
+                        <p class="card-text">
+                            Access hundreds of Ayurvedic recipes tagged with dosha-balancing properties
+                            and seasonal recommendations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">🛒</div>
+                        <h4 class="card-title">Shopping Lists</h4>
+                        <p class="card-text">
+                            Automatically generate shopping lists from your meal plans and get dosha-specific
+                            pantry staple recommendations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 mb-3">🌸</div>
+                        <h4 class="card-title">Seasonal Guidance</h4>
+                        <p class="card-text">
+                            Follow Ayurvedic seasonal routines (Ritucharya) with diet adjustments for
+                            year-round balance and health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Start Your Journey?</h2>
+        <p class="lead mb-4">
+            Take the first step towards better health with personalized Ayurvedic diet recommendations.
+        </p>
+        <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-success btn-lg px-5">
+            Take the Dosha Quiz Now
+        </a>
+    </div>
+</section>
+
+<!-- Medical Disclaimer -->
+<section class="py-4 bg-warning bg-opacity-10">
+    <div class="container">
+        <div class="alert alert-warning mb-0" role="alert">
+            <h5 class="alert-heading">⚠️ Important Medical Disclaimer</h5>
+            <p class="mb-0">
+                The information provided by Tridosha is for educational purposes only and is not intended as a
+                substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of
+                your physician or qualified Ayurvedic practitioner with any questions regarding a medical condition
+                or dietary changes, especially if you are pregnant, nursing, have chronic health conditions, or
+                are taking medications.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

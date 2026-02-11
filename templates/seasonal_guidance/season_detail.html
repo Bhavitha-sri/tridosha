@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ season.get_season_display }} - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header -->
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="{% url 'seasonal_guidance:dashboard' %}">Guidance</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ season.get_season_display }}</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 fw-bold text-success">{{ season.get_season_display }}</h1>
+                <p class="lead text-muted">{{ season.description }}</p>
+                <div class="mt-3">
+                    <span class="badge bg-primary fs-6 me-2">
+                        Dominant: {{ season.get_dominant_dosha_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <div class="bg-white p-4 rounded-circle shadow-sm d-inline-block"
+                    style="width: 150px; height: 150px; line-height: 120px;">
+                    {% if season.season in 'spring,summer' %}
+                    <i class="bi bi-sun fs-1 text-warning"></i>
+                    {% elif season.season in 'monsoon' %}
+                    <i class="bi bi-cloud-rain fs-1 text-primary"></i>
+                    {% else %}
+                    <i class="bi bi-snow fs-1 text-info"></i>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Dietary Guidelines -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0 fw-bold"><i class="bi bi-basket me-2"></i>Dietary Logic</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <h5 class="fw-bold text-success">Foods to Favor</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>{{
+                                    season.foods_to_favor }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold text-danger">Foods to Avoid/Limit</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-x-circle-fill text-danger me-2"></i>{{
+                                    season.foods_to_avoid }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="bg-light p-3 rounded">
+                                    <small class="text-uppercase fw-bold text-muted">Beneficial Tastes</small>
+                                    <p class="mb-0 fw-bold text-success">{{ season.recommended_tastes }}</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="bg-light p-3 rounded">
+                                    <small class="text-uppercase fw-bold text-muted">Tastes to Reduce</small>
+                                    <p class="mb-0 fw-bold text-danger">{{ season.tastes_to_reduce }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lifestyle & Routine -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0 fw-bold"><i class="bi bi-activity me-2"></i>Lifestyle & Habits</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <h5 class="fw-bold text-primary">Morning & Evening</h5>
+                            <p class="text-muted">{{ season.lifestyle_tips|default:"Maintain a consistent routine." }}
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-droplet-fill text-info me-2"></i>
+                                <h5 class="fw-bold text-dark mb-0">Hydration</h5>
+                            </div>
+                            <p class="text-muted">{{ season.hydration_tips }}</p>
+                        </div>
+
+                        <div class="alert alert-warning border-0 bg-warning bg-opacity-10">
+                            <h6 class="fw-bold text-warning-emphasis"><i
+                                    class="bi bi-exclamation-triangle-fill me-2"></i>Watch Out For</h6>
+                            <p class="mb-0 small">{{ season.common_imbalances }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meal Suggestions -->
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 border-bottom">
+                        <h4 class="mb-0 fw-bold text-dark">Meal Suggestions</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row text-center">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="p-3 bg-light rounded h-100">
+                                    <h5 class="fw-bold mb-3 text-secondary">Breakfast</h5>
+                                    <p class="mb-0">{{ season.breakfast_suggestions|default:"Light and warm
+                                        recommended." }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="p-3 bg-light rounded h-100">
+                                    <h5 class="fw-bold mb-3 text-secondary">Lunch</h5>
+                                    <p class="mb-0">{{ season.lunch_suggestions|default:"Main meal of the day." }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded h-100">
+                                    <h5 class="fw-bold mb-3 text-secondary">Dinner</h5>
+                                    <p class="mb-0">{{ season.dinner_suggestions|default:"Light and easy to digest." }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

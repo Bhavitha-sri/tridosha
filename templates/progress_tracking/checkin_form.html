@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Weekly Check-in - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0 fw-bold"><i class="bi bi-clipboard-data me-2"></i>Weekly Check-in</h4>
+                        <p class="mb-0 opacity-75">Reflect on your progress over the last 7 days.</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Overall Wellness (1-10)</label>
+                                    {{ form.overall_wellness }}
+                                    <div class="d-flex justify-content-between text-muted small px-1">
+                                        <span>Poor</span>
+                                        <span>Excellent</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Diet Adherence (%)</label>
+                                    {{ form.diet_adherence_percentage }}
+                                    <div class="d-flex justify-content-between text-muted small px-1">
+                                        <span>0%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    {{ form.current_weight_kg|as_crispy_field }}
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    {{ form.improvements|as_crispy_field }}
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    {{ form.challenges|as_crispy_field }}
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    {{ form.next_week_goals|as_crispy_field }}
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info border-0 d-flex align-items-center">
+                                <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                                <div>
+                                    Submitting this check-in will generate a <strong>Progress Report</strong> for your
+                                    week.
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">Complete Check-in</button>
+                                <a href="{% url 'progress_tracking:dashboard' %}"
+                                    class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Log Daily Symptoms - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0 fw-bold"><i class="bi bi-journal-plus me-2"></i>Daily Health Log</h4>
+                        <p class="mb-0 opacity-75">{{ date|date:"l, F j, Y" }}</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!-- Digestion Section -->
+                            <h5 class="text-success border-bottom pb-2 mb-3">Digestion & Gut Health</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-bold">How was your digestion today? (1-5)</label>
+                                    {{ form.digestion_score }}
+                                    <div class="d-flex justify-content-between text-muted small px-1">
+                                        <span>Poor</span>
+                                        <span>Excellent</span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="p-3 bg-light rounded">
+                                        <p class="mb-2 fw-bold small text-uppercase text-muted">Did you experience any
+                                            of these?</p>
+                                        <div class="d-flex flex-wrap gap-3">
+                                            <div class="form-check">
+                                                {{ form.has_bloating }}
+                                                <label class="form-check-label"
+                                                    for="{{ form.has_bloating.id_for_label }}">Bloating</label>
+                                            </div>
+                                            <div class="form-check">
+                                                {{ form.has_gas }}
+                                                <label class="form-check-label"
+                                                    for="{{ form.has_gas.id_for_label }}">Gas</label>
+                                            </div>
+                                            <div class="form-check">
+                                                {{ form.has_acidity }}
+                                                <label class="form-check-label"
+                                                    for="{{ form.has_acidity.id_for_label }}">Acidity</label>
+                                            </div>
+                                            <div class="form-check">
+                                                {{ form.has_constipation }}
+                                                <label class="form-check-label"
+                                                    for="{{ form.has_constipation.id_for_label }}">Constipation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Energy & Sleep -->
+                            <h5 class="text-success border-bottom pb-2 mb-3 mt-4">Energy & Sleep</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Energy Level (1-5)</label>
+                                    {{ form.energy_level }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Sleep Quality (1-5)</label>
+                                    {{ form.sleep_quality }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form.sleep_hours|as_crispy_field }}
+                                </div>
+                            </div>
+
+                            <!-- Mood & Others -->
+                            <h5 class="text-success border-bottom pb-2 mb-3 mt-4">Wellbeing</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Mood (1-5)</label>
+                                    {{ form.mood_score }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Mental Clarity (1-5)</label>
+                                    {{ form.mental_clarity }}
+                                </div>
+                                <div class="col-md-12">
+                                    {{ form.primary_craving|as_crispy_field }}
+                                </div>
+                                <div class="col-md-12">
+                                    {{ form.other_symptoms|as_crispy_field }}
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">Save Log</button>
+                                <a href="{% url 'progress_tracking:dashboard' %}"
+                                    class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ routine.get_dosha_display }} Daily Routine - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header -->
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2 d-inline-flex bg-white px-3 py-1 rounded shadow-sm">
+                        <li class="breadcrumb-item"><a href="{% url 'seasonal_guidance:dashboard' %}">Guidance</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ routine.get_dosha_display }} Routine
+                        </li>
+                    </ol>
+                </nav>
+                <div class="mt-3">
+                    {% if routine.dosha == 'vata' %}
+                    <i class="bi bi-wind display-1 text-info mb-3 d-block"></i>
+                    {% elif routine.dosha == 'pitta' %}
+                    <i class="bi bi-fire display-1 text-danger mb-3 d-block"></i>
+                    {% elif routine.dosha == 'kapha' %}
+                    <i class="bi bi-water display-1 text-success mb-3 d-block"></i>
+                    {% else %}
+                    <i class="bi bi-star display-1 text-warning mb-3 d-block"></i>
+                    {% endif %}
+                </div>
+                <h1 class="display-4 fw-bold text-dark">{{ routine.get_dosha_display }} Dinacharya</h1>
+                <p class="lead text-muted">Daily routine optimized for {{ routine.get_dosha_display }} balance.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 text-center mb-4">
+                <div class="card border-0 shadow-sm d-inline-block">
+                    <div class="card-body px-5 py-4">
+                        <h4 class="fw-bold text-success mb-0"><i class="bi bi-alarm me-2"></i>Wake Up: {{
+                            routine.wake_time_recommendation }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Routine Timeline -->
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <!-- Morning -->
+                <div class="card border-0 shadow-sm h-100 position-relative">
+                    <div
+                        class="position-absolute top-0 start-50 translate-middle bg-warning text-white p-3 rounded-circle shadow">
+                        <i class="bi bi-sun-fill fs-3"></i>
+                    </div>
+                    <div class="card-body p-5 pt-5 mt-3">
+                        <h3 class="text-center fw-bold mb-4 text-warning">Morning</h3>
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold"><i class="bi bi-stars text-primary me-2"></i>Rituals</h5>
+                            <p class="text-muted">{{ routine.morning_rituals }}</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold"><i class="bi bi-activity text-success me-2"></i>Exercise</h5>
+                            <p class="text-muted">{{ routine.morning_exercise }}</p>
+                        </div>
+
+                        <div class="bg-light p-3 rounded border-start border-4 border-warning">
+                            <h6 class="fw-bold mb-1">Breakfast ({{ routine.breakfast_time }})</h6>
+                            <small class="text-muted">{{ routine.breakfast_description }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <!-- Evening -->
+                <div class="card border-0 shadow-sm h-100 position-relative">
+                    <div
+                        class="position-absolute top-0 start-50 translate-middle bg-primary text-white p-3 rounded-circle shadow">
+                        <i class="bi bi-moon-stars-fill fs-3"></i>
+                    </div>
+                    <div class="card-body p-5 pt-5 mt-3">
+                        <h3 class="text-center fw-bold mb-4 text-primary">Evening</h3>
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold"><i class="bi bi-cup-hot text-danger me-2"></i>Wind Down</h5>
+                            <p class="text-muted">{{ routine.evening_activities }}</p>
+                        </div>
+
+                        <div class="bg-light p-3 rounded border-start border-4 border-primary mb-4">
+                            <h6 class="fw-bold mb-1">Dinner ({{ routine.dinner_time }})</h6>
+                            <small class="text-muted">{{ routine.dinner_description }}</small>
+                        </div>
+
+                        <div class="text-center">
+                            <h5 class="fw-bold text-primary"><i class="bi bi-moon-fill me-2"></i>Sleep at {{
+                                routine.sleep_time_recommendation }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Midday / General -->
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <div class="row align-items-center">
+                            <div class="col-lg-4 text-center mb-4 mb-lg-0 border-end border-light">
+                                <i class="bi bi-brightness-high fs-1 text-warning mb-3 d-block"></i>
+                                <h4 class="fw-bold">Lunch ({{ routine.lunch_time }})</h4>
+                                <p class="text-muted mb-0">{{ routine.lunch_description }}</p>
+                            </div>
+                            <div class="col-lg-8 ps-lg-5">
+                                <h4 class="fw-bold mb-4">Daily Habits</h4>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold text-info"><i class="bi bi-droplet me-2"></i>Hydration</h6>
+                                        <p class="small text-muted mb-0">{{ routine.water_drinking_times }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold text-secondary"><i class="bi bi-stopwatch me-2"></i>Eating
+                                            Pace</h6>
+                                        <p class="small text-muted mb-0">{{ routine.eating_pace_tips }}</p>
+                                    </div>
+                                    {% if routine.special_tips %}
+                                    <div class="col-12 mt-3">
+                                        <div class="alert alert-success border-0 bg-success bg-opacity-10 mb-0">
+                                            <i class="bi bi-lightbulb-fill me-2 text-success"></i> <strong>Tip:</strong>
+                                            {{ routine.special_tips }}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

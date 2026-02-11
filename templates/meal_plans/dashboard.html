@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block title %}My Meal Plan - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header & Controls -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold text-success mb-1">
+                    <i class="bi bi-calendar-check me-2"></i>My Meal Plan
+                </h1>
+                {% if current_plan %}
+                <p class="text-muted mb-0">{{ current_plan.name }}</p>
+                {% else %}
+                <p class="text-muted mb-0">No active plan.</p>
+                {% endif %}
+            </div>
+            <div>
+                {% if current_plan %}
+                <form method="post" action="{% url 'meal_plans:create_plan' %}" class="d-inline"
+                    onsubmit="return confirm('This will replace your current plan. Continue?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-success">
+                        <i class="bi bi-arrow-repeat me-2"></i>Regenerate Week
+                    </button>
+                </form>
+                <a href="{% url 'meal_plans:print_plan' current_plan.id %}" class="btn btn-success ms-2">
+                    <i class="bi bi-printer me-2"></i>Print Plan
+                </a>
+                {% else %}
+                <form method="post" action="{% url 'meal_plans:create_plan' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success btn-lg shadow">
+                        <i class="bi bi-magic me-2"></i>Generate Plan
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if current_plan %}
+        <!-- Desktop View: 3-Day Columns or List? Let's do horizontal scroll or vertical stack -->
+        <div class="row g-4">
+            {% for day in plan_days %}
+            <div class="col-12">
+                <div
+                    class="card shadow-sm border-0 {% if day.is_today %}border-start border-5 border-success{% endif %}">
+                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">
+                            {{ day.day_name }}
+                            <span class="fw-normal text-muted ms-2">{{ day.date|date:"M d" }}</span>
+                        </h5>
+                        {% if day.is_today %}<span class="badge bg-success">Today</span>{% endif %}
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <!-- Breakfast -->
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Breakfast</small>
+                                    {% with slot=day.slots.breakfast %}
+                                    {% if slot and slot.recipe %}
+                                    <div class="mt-2">
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                            {% if slot.recipe.is_vegetarian %}
+                                            <small class="text-success" title="Vegetarian"><i
+                                                    class="bi bi-flower1"></i></small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
+                                    {% endif %}
+                                    {% endwith %}
+                                </div>
+                            </div>
+
+                            <!-- Lunch -->
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Lunch</small>
+                                    {% with slot=day.slots.lunch %}
+                                    {% if slot and slot.recipe %}
+                                    <div class="mt-2">
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
+                                    {% endif %}
+                                    {% endwith %}
+                                </div>
+                            </div>
+
+                            <!-- Dinner -->
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Dinner</small>
+                                    {% with slot=day.slots.dinner %}
+                                    {% if slot and slot.recipe %}
+                                    <div class="mt-2">
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
+                                    {% endif %}
+                                    {% endwith %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <div class="mb-4 text-muted opacity-25">
+                <i class="bi bi-calendar-event display-1"></i>
+            </div>
+            <h3 class="fw-bold text-dark">ores</h3>
+            <p class="text-muted mb-4 col-md-6 mx-auto">
+                Generate a personalized meal plan based on your {{ user.userprofile.primary_dosha|title }} dosha type
+                and dietary preferences.
+            </p>
+            <form method="post" action="{% url 'meal_plans:create_plan' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-lg shadow-sm px-5">
+                    Start My Week
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+    .fs-7 {
+        font-size: 0.75rem;
+    }
+
+    .hover-lift {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+        background-color: white !important;
+    }
+</style>
+{% endblock %}

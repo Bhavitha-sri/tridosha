@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Lists - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="display-6 fw-bold text-success mb-5">
+            <i class="bi bi-cart3 me-2"></i>My Shopping Lists
+        </h1>
+
+        <div class="row g-4">
+            <!-- New List Options -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="mb-0 fw-bold">Create New List</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Generate a list from one of your active meal plans.</p>
+                        <div class="vstack gap-3">
+                            {% for plan in meal_plans %}
+                            <a href="{% url 'shopping:create_from_plan' plan.id %}"
+                                class="btn btn-outline-primary w-100 text-start">
+                                <i class="bi bi-magic me-2"></i>From: {{ plan.name }}
+                            </a>
+                            {% empty %}
+                            <p class="text-muted fst-italic small">No meal plans found.</p>
+                            <a href="{% url 'meal_plans:dashboard' %}" class="btn btn-link btn-sm px-0">Go to Meal
+                                Plans</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Lists -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm border-top border-5 border-success">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="mb-0 fw-bold text-success">Active Lists</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        {% for list in active_lists %}
+                        <a href="{% url 'shopping:list_detail' list.id %}"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">{{ list.name }}</h6>
+                                <small class="text-muted">{{ list.created_at|date:"M d" }}</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-secondary rounded-pill me-3">{{ list.items.count }} items</span>
+                                <form method="post" action="{% url 'shopping:complete' list.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-success me-1"
+                                        title="Archive List">
+                                        <i class="bi bi-check2-all"></i>
+                                    </button>
+                                </form>
+                                <form method="post" action="{% url 'shopping:delete' list.id %}" class="d-inline"
+                                    onsubmit="return confirm('Delete this list permanently?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete List">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="bi bi-cart-x display-4 text-light"></i>
+                            <p class="mt-2 text-muted">No active lists</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Lists -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm opacity-75">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="mb-0 fw-bold text-muted">Past Lists</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        {% for list in completed_lists %}
+                        <a href="{% url 'shopping:list_detail' list.id %}"
+                            class="list-group-item list-group-item-action list-group-item-light d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0 text-decoration-line-through text-muted">{{ list.name }}</h6>
+                                <small class="text-muted">{{ list.created_at|date:"M d" }}</small>
+                            </div>
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                        </a>
+                        {% empty %}
+                        <div class="p-4 text-center text-muted">
+                            <p class="small">No completed lists yet.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

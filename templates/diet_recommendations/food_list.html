@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Food Directory - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Search and Filter -->
+        <div class="row mb-5">
+            <div class="col-md-8 offset-md-2">
+                <h2 class="text-center fw-bold mb-4">Food Directory</h2>
+                <form method="get" class="d-flex shadow-sm rounded-pill bg-white p-2">
+                    <input type="text" name="query" class="form-control border-0 rounded-pill shadow-none ps-4"
+                        placeholder="Search specifically (e.g. 'Rice', 'Spinach')..." value="{{ request.GET.query }}">
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">Search</button>
+                </form>
+            </div>
+        </div>
+
+        {% for category, items in foods_by_group.items %}
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white border-0 py-3">
+                <h4 class="mb-0">{{ category }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-light">
+                            <tr>
+                                <th style="width: 30%">Food Item</th>
+                                <th>Recommendation</th>
+                                <th>Dosha Effect</th>
+                                <th>Energy</th>
+                                <th>Season</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                            <tr
+                                class="{% if item.status == 'favor' %}table-success{% elif item.status == 'avoid' %}table-danger{% endif %} bg-opacity-10">
+                                <td>
+                                    <a href="#" class="text-decoration-none fw-bold text-dark d-block">
+                                        {{ item.food.name }}
+                                        {% if item.food.name_sanskrit %}
+                                        <small class="text-muted fw-normal d-block">{{ item.food.name_sanskrit
+                                            }}</small>
+                                        {% endif %}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% if item.status == 'favor' %}
+                                    <span class="badge bg-success">Favor</span>
+                                    {% elif item.status == 'avoid' %}
+                                    <span class="badge bg-danger">Avoid</span>
+                                    {% else %}
+                                    <span class="badge bg-warning text-dark">Moderate</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="small">{{ item.dosha_effect }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">{{ item.food.get_energy_display
+                                        }}</span>
+                                </td>
+                                <td>
+                                    {% if item.food.good_for_spring or item.food.good_for_summer %}
+                                    <i class="bi bi-sun text-warning" title="Good for warm seasons"></i>
+                                    {% endif %}
+                                    {% if item.food.good_for_autumn or item.food.good_for_winter %}
+                                    <i class="bi bi-snow2 text-info" title="Good for cool seasons"></i>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5">
+            <p class="lead text-muted">No foods found matching your search.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

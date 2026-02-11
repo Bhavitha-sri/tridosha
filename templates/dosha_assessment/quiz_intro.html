@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Discover Your Dosha - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-gradient"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-color: lightgreen;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center text-white">
+                <h1 class="display-4 fw-bold mb-4">Discover Your Unique Dosha</h1>
+                <p class="lead mb-4">
+                    Take our personalized Ayurvedic quiz to understand your body-mind constitution
+                    and receive tailored diet and wellness recommendations.
+                </p>
+                <div class="d-flex justify-content-center gap-4 mb-4">
+                    <div>
+                        <h1 class="display-1">💨</h1>
+                        <h5>Vata</h5>
+                    </div>
+                    <div>
+                        <h1 class="display-1">🔥</h1>
+                        <h5>Pitta</h5>
+                    </div>
+                    <div>
+                        <h1 class="display-1">🌊</h1>
+                        <h5>Kapha</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <h3 class="mb-4">What You'll Learn:</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <span class="text-success me-3 fs-4">✓</span>
+                                    <div>
+                                        <h6>Your Primary Dosha</h6>
+                                        <p class="text-muted small mb-0">
+                                            Understand your unique body-mind type
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <span class="text-success me-3 fs-4">✓</span>
+                                    <div>
+                                        <h6>Personalized Diet Tips</h6>
+                                        <p class="text-muted small mb-0">
+                                            Foods that balance your dosha
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <span class="text-success me-3 fs-4">✓</span>
+                                    <div>
+                                        <h6>Lifestyle Guidance</h6>
+                                        <p class="text-muted small mb-0">
+                                            Daily routines for optimal health
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <span class="text-success me-3 fs-4">✓</span>
+                                    <div>
+                                        <h6>Imbalance Detection</h6>
+                                        <p class="text-muted small mb-0">
+                                            Identify areas to work on
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 mb-4">
+                            <h6 class="alert-heading">📝 Quiz Information</h6>
+                            <ul class="mb-0 small">
+                                <li>7 carefully crafted questions</li>
+                                <li>Takes about 3-5 minutes</li>
+                                <li>Beginner-friendly explanations</li>
+                                <li>Instant results with detailed breakdown</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="{% url 'dosha_assessment:start_quiz' %}" class="btn btn-success btn-lg px-5 py-3">
+                                <i class="bi bi-play-circle me-2"></i>
+                                Start Your Dosha Quiz
+                            </a>
+                        </div>
+
+                        <p class="text-center text-muted mt-4 small">
+                            No account required to take the quiz
+                        </p>
+                    </div>
+                </div>
+
+                <!-- What is Dosha? Section -->
+                <div class="mt-5">
+                    <h3 class="mb-4">What Are Doshas?</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <h1 class="display-3 mb-3">💨</h1>
+                                    <h5 class="card-title text-purple">Vata</h5>
+                                    <p class="small text-muted">Air & Space</p>
+                                    <p class="card-text small">
+                                        Governs movement, creativity, and flexibility.
+                                        Quick-thinking and energetic nature.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <h1 class="display-3 mb-3">🔥</h1>
+                                    <h5 class="card-title text-pitta">Pitta</h5>
+                                    <p class="small text-muted">Fire & Water</p>
+                                    <p class="card-text small">
+                                        Governs transformation, intelligence, and metabolism.
+                                        Sharp mind and strong digestion.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <h1 class="display-3 mb-3">🌊</h1>
+                                    <h5 class="card-title text-kapha">Kapha</h5>
+                                    <p class="small text-muted">Earth & Water</p>
+                                    <p class="card-text small">
+                                        Governs structure, stability, and strength.
+                                        Calm temperament and steady energy.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

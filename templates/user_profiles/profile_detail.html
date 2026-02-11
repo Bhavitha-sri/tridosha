@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4 align-items-center">
+            <div class="col-auto">
+                {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture"
+                    class="rounded-circle border shadow-sm" style="width: 100px; height: 100px; object-fit: cover;">
+                {% else %}
+                <div class="bg-light rounded-circle border d-flex align-items-center justify-content-center text-secondary shadow-sm"
+                    style="width: 100px; height: 100px;">
+                    <i class="bi bi-person-fill display-4"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col">
+                <h1 class="display-6 fw-bold mb-0">{{ user.get_full_name|default:user.username }}</h1>
+                <p class="text-muted mb-0">Member since {{ user.date_joined|date:"M Y" }}</p>
+            </div>
+            <div class="col-auto">
+                <a href="{% url 'user_profiles:setup' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-pencil me-2"></i>Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Personal Info -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 text-primary"><i class="bi bi-person me-2"></i>Personal Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-borderless">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted w-50">Age</td>
+                                        <td class="fw-bold">{{ profile.age }} years</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Sex</td>
+                                        <td class="fw-bold">{{ profile.get_sex_display }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">BMI</td>
+                                        <td class="fw-bold">
+                                            {{ profile.bmi|default:"-" }}
+                                            {% if profile.bmi %}
+                                            <span class="badge bg-secondary ms-2 small">
+                                                {% if profile.bmi < 18.5 %}Underweight {% elif profile.bmi < 25 %}Normal
+                                                    {% elif profile.bmi < 30 %}Overweight {% else %}Obese{% endif %}
+                                                    </span>
+                                                    {% endif %}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Activity Level</td>
+                                        <td class="fw-bold">{{ profile.get_activity_level_display }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Location</td>
+                                        <td class="fw-bold">
+                                            {{ profile.location|default:"-" }}
+                                            {% if profile.climate_zone %}
+                                            <small class="text-muted">({{ profile.get_climate_zone_display }})</small>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dietary Preferences -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 text-success"><i class="bi bi-egg-fried me-2"></i>Dietary Preferences</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if diet_pref %}
+                        <div class="table-responsive">
+                            <table class="table table-borderless">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted w-50">Diet Type</td>
+                                        <td class="fw-bold">{{ diet_pref.get_diet_type_display }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Spice Tolerance</td>
+                                        <td class="fw-bold">{{ diet_pref.get_spice_tolerance_display }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Budget</td>
+                                        <td class="fw-bold">{{ diet_pref.get_budget_preference_display }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No dietary preferences set.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="col-md-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 text-secondary"><i class="bi bi-bell me-2"></i>Notification Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="me-4">
+                                <span class="text-muted">Email Reminders:</span>
+                                <span
+                                    class="badge {% if profile.meal_reminders_enabled %}bg-success{% else %}bg-secondary{% endif %} ms-2">
+                                    {{ profile.meal_reminders_enabled|yesno:"Enabled,Disabled" }}
+                                </span>
+                            </div>
+                            {% if profile.meal_reminders_enabled %}
+                            <div class="ms-auto">
+                                <a href="{% url 'user_profiles:test_reminder' %}"
+                                    class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-send me-2"></i>Send Test Reminder
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Goals & Medical Flags -->
+            <div class="col-12">
+                <div class="row g-4">
+                    <!-- Health Goals -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 text-info"><i class="bi bi-bullseye me-2"></i>Health Goals</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if health_goals %}
+                                <div class="list-group list-group-flush">
+                                    {% for goal in health_goals %}
+                                    <div class="list-group-item px-0 border-0 mb-2">
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+                                            <h6 class="mb-1 fw-bold">{{ goal.get_goal_type_display }}</h6>
+                                            <span class="badge bg-info-subtle text-info rounded-pill">Priority {{
+                                                goal.priority }}</span>
+                                        </div>
+                                        {% if goal.notes %}
+                                        <p class="mb-1 small text-muted">{{ goal.notes }}</p>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center py-3">No active health goals.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Flags -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 h-100 border-start border-4 border-warning">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 text-warning"><i class="bi bi-exclamation-triangle me-2"></i>Medical
+                                    Considerations</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if medical_flags %}
+                                <div class="list-group list-group-flush">
+                                    {% for flag in medical_flags %}
+                                    <div class="list-group-item px-0 border-0 mb-2">
+                                        <h6 class="mb-1 fw-bold text-dark">{{ flag.get_condition_display }}</h6>
+                                        <div class="d-flex gap-2 mb-1">
+                                            {% if flag.is_on_medication %}
+                                            <span class="badge bg-warning-subtle text-warning small">On
+                                                Medication</span>
+                                            {% endif %}
+                                            {% if flag.requires_professional_consult %}
+                                            <span class="badge bg-danger-subtle text-danger small">Requires
+                                                Consultation</span>
+                                            {% endif %}
+                                        </div>
+                                        {% if flag.description %}
+                                        <p class="mb-0 small text-muted">{{ flag.description }}</p>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center py-3">No medical flags reported.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .dashed-border {
+        border: 2px dashed #dee2e6 !important;
+    }
+</style>
+{% endblock %}

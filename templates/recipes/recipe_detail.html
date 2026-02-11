@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ recipe.name }} - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'recipes:recipe_list' %}">Recipes</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ recipe.name }}</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 mb-4">
+                    {% if recipe.image %}
+                    <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.name }}"
+                        style="max-height: 400px; object-fit: cover;">
+                    {% endif %}
+
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <h1 class="display-5 fw-bold mb-2">{{ recipe.name }}</h1>
+                                <div class="d-flex gap-2 mb-3">
+                                    <span class="badge bg-secondary">{{ recipe.get_cuisine_display }}</span>
+                                    <span class="badge bg-secondary">{{ recipe.get_meal_type_display }}</span>
+                                    {% if recipe.is_vegetarian %}<span class="badge bg-success">Vegetarian</span>{%
+                                    endif %}
+                                    {% if recipe.is_vegan %}<span class="badge bg-success">Vegan</span>{% endif %}
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <a href="{% url 'recipes:toggle_favorite' recipe.id %}"
+                                    class="btn {% if is_favorite %}btn-danger{% else %}btn-outline-danger{% endif %} rounded-circle p-2"
+                                    title="Save Recipe">
+                                    <i class="bi {% if is_favorite %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <p class="lead">{{ recipe.description }}</p>
+
+                        <!-- Quick Stats -->
+                        <div class="row g-4 my-4 p-4 bg-light rounded-3 text-center">
+                            <div class="col-3 border-end">
+                                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Prep
+                                    Time</small>
+                                <span class="fw-bold">{{ recipe.prep_time_minutes }}m</span>
+                            </div>
+                            <div class="col-3 border-end">
+                                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Cook
+                                    Time</small>
+                                <span class="fw-bold">{{ recipe.cook_time_minutes }}m</span>
+                            </div>
+                            <div class="col-3 border-end">
+                                <small class="text-muted d-block text-uppercase fw-bold"
+                                    style="font-size: 0.7rem;">Servings</small>
+                                <span class="fw-bold">{{ recipe.servings }}</span>
+                            </div>
+                            <div class="col-3">
+                                <small class="text-muted d-block text-uppercase fw-bold"
+                                    style="font-size: 0.7rem;">Calories</small>
+                                <span class="fw-bold">{{ recipe.calories_per_serving|default:"-" }}</span>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <!-- Ingredients -->
+                            <div class="col-md-5 mb-4">
+                                <h4 class="mb-3">Ingredients</h4>
+                                <ul class="list-group list-group-flush border rounded">
+                                    {% for ingredient in ingredients_list %}
+                                    <li class="list-group-item bg-transparent">
+                                        <i class="bi bi-dot me-2"></i>{{ ingredient }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <!-- Instructions -->
+                            <div class="col-md-7">
+                                <h4 class="mb-3">Instructions</h4>
+                                <div class="vstack gap-4">
+                                    {% for step in instructions_list %}
+                                    <div class="d-flex">
+                                        <div class="flex-shrink-0 me-3">
+                                            <span
+                                                class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                                style="width: 32px; height: 32px;">{{ forloop.counter }}</span>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0">{{ step }}</p>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if recipe.chef_tips %}
+                        <div class="alert alert-info mt-5">
+                            <h5 class="alert-heading"><i class="bi bi-lightbulb me-2"></i>Chef's Tip</h5>
+                            <p class="mb-0">{{ recipe.chef_tips }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Dosha Effects -->
+                <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-activity text-primary me-2"></i>Ayurvedic Profile</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h6 class="text-muted small text-uppercase mb-3 fw-bold">Tridosha Impact</h6>
+                            <!-- Vata -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-info bg-opacity-10 p-2 me-3 text-info"
+                                        style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-wind"></i>
+                                    </div>
+                                    <span class="fw-bold">Vata</span>
+                                </div>
+                                <span
+                                    class="badge {% if recipe.vata_effect == 'balances' %}bg-success{% elif recipe.vata_effect == 'increases' %}bg-danger{% else %}bg-secondary{% endif %} rounded-pill">
+                                    {{ recipe.get_vata_effect_display }}
+                                </span>
+                            </div>
+                            <!-- Pitta -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-danger bg-opacity-10 p-2 me-3 text-danger"
+                                        style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-fire"></i>
+                                    </div>
+                                    <span class="fw-bold">Pitta</span>
+                                </div>
+                                <span
+                                    class="badge {% if recipe.pitta_effect == 'balances' %}bg-success{% elif recipe.pitta_effect == 'increases' %}bg-danger{% else %}bg-secondary{% endif %} rounded-pill">
+                                    {{ recipe.get_pitta_effect_display }}
+                                </span>
+                            </div>
+                            <!-- Kapha -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-2 me-3 text-primary"
+                                        style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-water"></i>
+                                    </div>
+                                    <span class="fw-bold">Kapha</span>
+                                </div>
+                                <span
+                                    class="badge {% if recipe.kapha_effect == 'balances' %}bg-success{% elif recipe.kapha_effect == 'increases' %}bg-danger{% else %}bg-secondary{% endif %} rounded-pill">
+                                    {{ recipe.get_kapha_effect_display }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row text-center mt-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block mb-1">Energy</small>
+                                <span class="badge bg-light text-dark border">{{ recipe.get_energy_display }}</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block mb-1">Digestibility</small>
+                                <span class="badge bg-light text-dark border">{{ recipe.get_digestibility_display
+                                    }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ayurvedic Notes -->
+                {% if recipe.ayurvedic_notes %}
+                <div class="card shadow-sm border-0 bg-success bg-opacity-10">
+                    <div class="card-body">
+                        <h5 class="text-success"><i class="bi bi-flower1 me-2"></i>Ayurvedic Wisdom</h5>
+                        <p class="mb-0 text-dark opacity-75">{{ recipe.ayurvedic_notes }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

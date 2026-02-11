@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ food.name }} - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'diet_recommendations:dashboard' %}">Diet Plan</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'diet_recommendations:food_list' %}">Food Directory</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ food.name }}</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Main Info -->
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <h1 class="display-5 fw-bold mb-1">{{ food.name }}</h1>
+                                {% if food.name_sanskrit %}
+                                <h5 class="text-muted fst-italic">{{ food.name_sanskrit }}</h5>
+                                {% endif %}
+                                <span class="badge bg-secondary mt-2">{{ food.get_food_group_display }}</span>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-{{ css_class }} fs-5 px-4 py-2 mb-2">{{ suitability }}</span>
+                                <p class="small text-muted mb-0">For {{ dosha_status.primary|title }} Dosha</p>
+                            </div>
+                        </div>
+
+                        <p class="lead">{{ food.description }}</p>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Ayurvedic Properties</h4>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 text-center h-100">
+                                    <small class="text-muted text-uppercase fw-bold">Energy (Virya)</small>
+                                    <p class="h5 mt-2">{{ food.get_energy_display }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 text-center h-100">
+                                    <small class="text-muted text-uppercase fw-bold">Taste (Rasa)</small>
+                                    <p class="h5 mt-2">
+                                        {{ food.get_primary_taste_display }}
+                                        {% if food.secondary_taste %}
+                                        <br><span class="text-muted small">& {{ food.get_secondary_taste_display
+                                            }}</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded-3 text-center h-100">
+                                    <small class="text-muted text-uppercase fw-bold">Digestibility</small>
+                                    <p class="h5 mt-2">{{ food.get_digestibility_display }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-3">Health Benefits</h4>
+                        <p>{{ food.health_benefits|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Dosha Effects -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0">Effect on Doshas</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><span class="fs-5 me-2">💨</span> Vata</span>
+                            <span
+                                class="badge {% if food.vata_effect > 0 %}bg-danger{% elif food.vata_effect < 0 %}bg-success{% else %}bg-secondary{% endif %} rounded-pill">
+                                {{ food.get_vata_effect_display }}
+                            </span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><span class="fs-5 me-2">🔥</span> Pitta</span>
+                            <span
+                                class="badge {% if food.pitta_effect > 0 %}bg-danger{% elif food.pitta_effect < 0 %}bg-success{% else %}bg-secondary{% endif %} rounded-pill">
+                                {{ food.get_pitta_effect_display }}
+                            </span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><span class="fs-5 me-2">🌊</span> Kapha</span>
+                            <span
+                                class="badge {% if food.kapha_effect > 0 %}bg-danger{% elif food.kapha_effect < 0 %}bg-success{% else %}bg-secondary{% endif %} rounded-pill">
+                                {{ food.get_kapha_effect_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seasonal Suitability -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0">Best Seasons</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            {% if food.good_for_spring %}
+                            <span
+                                class="badge bg-success bg-opacity-10 text-success border border-success">Spring</span>
+                            {% endif %}
+                            {% if food.good_for_summer %}
+                            <span
+                                class="badge bg-warning bg-opacity-10 text-warning border border-warning">Summer</span>
+                            {% endif %}
+                            {% if food.good_for_monsoon %}
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info">Monsoon</span>
+                            {% endif %}
+                            {% if food.good_for_autumn %}
+                            <span class="badge bg-warning bg-opacity-10 text-danger border border-danger">Autumn</span>
+                            {% endif %}
+                            {% if food.good_for_winter %}
+                            <span class="badge bg-info bg-opacity-10 text-primary border border-primary">Winter</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}My Health Progress - Tridosha{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold text-success mb-1">
+                    <i class="bi bi-graph-up-arrow me-2"></i>My Progress
+                </h1>
+                <p class="text-muted mb-0">Track your Ayurvedic journey and health improvements.</p>
+            </div>
+            <div>
+                {% if has_logged_today %}
+                <span class="btn btn-outline-secondary disabled">
+                    <i class="bi bi-check-circle-fill me-2"></i>Logged Today
+                </span>
+                {% else %}
+                <a href="{% url 'progress_tracking:log_symptoms' %}" class="btn btn-success shadow">
+                    <i class="bi bi-plus-lg me-2"></i>Log Today
+                </a>
+                {% endif %}
+                <a href="{% url 'progress_tracking:weekly_checkin' %}" class="btn btn-outline-primary ms-2">
+                    <i class="bi bi-clipboard-check me-2"></i>Weekly Check-in
+                </a>
+                <a href="{% url 'progress_tracking:history' %}" class="btn btn-outline-secondary ms-2">
+                    <i class="bi bi-clock-history me-2"></i>History
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Stats Cards -->
+            <div class="col-lg-8">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                            <div class="card-body">
+                                <h6 class="text-muted text-uppercase small fw-bold">Digestion</h6>
+                                <h2 class="display-6 fw-bold text-primary mb-1">
+                                    {{ stats.avg_digestion|default:"-"|floatformat:1 }}
+                                </h2>
+                                <small class="text-muted">Avg / 5</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                            <div class="card-body">
+                                <h6 class="text-muted text-uppercase small fw-bold">Energy</h6>
+                                <h2 class="display-6 fw-bold text-warning mb-1">
+                                    {{ stats.avg_energy|default:"-"|floatformat:1 }}
+                                </h2>
+                                <small class="text-muted">Avg / 5</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                            <div class="card-body">
+                                <h6 class="text-muted text-uppercase small fw-bold">Sleep</h6>
+                                <h2 class="display-6 fw-bold text-info mb-1">
+                                    {{ stats.avg_sleep|default:"-"|floatformat:1 }}
+                                </h2>
+                                <small class="text-muted">Avg / 5</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                            <div class="card-body">
+                                <h6 class="text-muted text-uppercase small fw-bold">Mood</h6>
+                                <h2 class="display-6 fw-bold text-success mb-1">
+                                    {{ stats.avg_mood|default:"-"|floatformat:1 }}
+                                </h2>
+                                <small class="text-muted">Avg / 5</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wellness Chart -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">Wellness Trends (Last 14 Days)</h5>
+                        <div class="small text-muted">1 = Poor, 5 = Excellent</div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="wellnessChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Logs -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="mb-0 fw-bold">Recent Logs</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Digestion</th>
+                                    <th>Energy</th>
+                                    <th>Sleep</th>
+                                    <th>Symptoms</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_logs %}
+                                <tr>
+                                    <td>{{ log.log_date|date:"M d" }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 6px; width: 60px;">
+                                            <div class="progress-bar bg-primary"
+                                                style="width: {% widthratio log.digestion_score 5 100 %}%"></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 6px; width: 60px;">
+                                            <div class="progress-bar bg-warning"
+                                                style="width: {% widthratio log.energy_level 5 100 %}%"></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 6px; width: 60px;">
+                                            <div class="progress-bar bg-info"
+                                                style="width: {% widthratio log.sleep_quality 5 100 %}%"></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if log.has_bloating %}<span
+                                            class="badge bg-light text-dark border me-1">Bloating</span>{% endif %}
+                                        {% if log.has_gas %}<span
+                                            class="badge bg-light text-dark border me-1">Gas</span>{% endif %}
+                                        {% if log.has_acidity %}<span
+                                            class="badge bg-light text-dark border">Acidity</span>{% endif %}
+                                        {% if not log.has_bloating and not log.has_gas and not log.has_acidity %}
+                                        <small class="text-muted">-</small>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">
+                                        No logs yet. Start today!
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestones Sidebar -->
+            <div class="col-lg-4">
+                <!-- Milestones -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-warning bg-opacity-10 border-0 py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-trophy-fill text-warning me-2"></i>Achievements</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        {% for m in milestones %}
+                        <div class="list-group-item p-3 border-0 border-bottom">
+                            <h6 class="fw-bold mb-1">{{ m.title }}</h6>
+                            <p class="small text-muted mb-0">{{ m.description }}</p>
+                            <small class="text-muted xsmall">{{ m.achieved_at|date:"M d, Y" }}</small>
+                        </div>
+                        {% empty %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="bi bi-award display-4 opacity-25"></i>
+                            <p class="mt-2 small">Track consistently to unlock milestones!</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{ chart_labels|json_script:"chart-labels" }}
+{{ energy_data|json_script:"energy-data" }}
+{{ digestion_data|json_script:"digestion-data" }}
+{{ mood_data|json_script:"mood-data" }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const labels = JSON.parse(document.getElementById('chart-labels').textContent);
+        const energyData = JSON.parse(document.getElementById('energy-data').textContent);
+        const digestionData = JSON.parse(document.getElementById('digestion-data').textContent);
+        const moodData = JSON.parse(document.getElementById('mood-data').textContent);
+
+        const ctx = document.getElementById('wellnessChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Energy',
+                        data: energyData,
+                        borderColor: '#ffc107',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        spanGaps: true
+                    },
+                    {
+                        label: 'Digestion',
+                        data: digestionData,
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        spanGaps: true
+                    },
+                    {
+                        label: 'Mood',
+                        data: moodData,
+                        borderColor: '#198754',
+                        backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        spanGaps: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

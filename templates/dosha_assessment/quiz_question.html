@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Question {{ question_number }} of {{ total_questions }} - Dosha Quiz{% endblock %}
+
+{% block extra_css %}
+<style>
+    .quiz-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .progress-bar-custom {
+        height: 8px;
+        border-radius: 10px;
+    }
+
+    .option-card {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid #e0e0e0;
+    }
+
+    .option-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-color: #28a745;
+    }
+
+    .option-card.selected {
+        border-color: #28a745;
+        background-color: #e8f5e9;
+    }
+
+    .option-card input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container quiz-container">
+        <!-- Progress Bar -->
+        <div class="mb-4">
+            <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">Question {{ question_number }} of {{ total_questions }}</small>
+                <small class="text-muted">{{ progress_percentage }}% Complete</small>
+            </div>
+            <div class="progress progress-bar-custom">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ progress_percentage }}%"
+                    aria-valuenow="{{ progress_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="card shadow-lg border-0 mb-4">
+            <div class="card-body p-5">
+                <!-- Category Badge -->
+                <span class="badge bg-info mb-3">{{ question.category.name }}</span>
+
+                <!-- Question Text -->
+                <h3 class="mb-4">{{ question.text }}</h3>
+
+                <!-- Explanation (if available) -->
+                {% if question.explanation %}
+                <div class="alert alert-light border-0 mb-4">
+                    <small class="text-muted"><i class="bi bi-info-circle me-1"></i>{{ question.explanation }}</small>
+                </div>
+                {% endif %}
+
+                <!-- Answer Options Form -->
+                <form method="post" id="quizForm">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        {% for option in question.options.all %}
+                        <div class="col-12">
+                            <label
+                                class="option-card card mb-0 p-4 {% if previous_answer and previous_answer.selected_option == option.id|stringformat:'s' %} selected{% endif %}"
+                                for="option_{{ option.id }}">
+                                <div class="d-flex align-items-start">
+                                    <input type="radio" name="selected_option" value="{{ option.id }}"
+                                        id="option_{{ option.id }}" class="me-3 mt-1" required {% if previous_answer and
+                                        previous_answer.selected_option==option.id|stringformat:'s' %}checked{% endif
+                                        %}>
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0">{{ option.text }}</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between mt-4 pt-4 border-top">
+                        {% if can_go_back %}
+                        <a href="{% url 'dosha_assessment:quiz_question' assessment.id question_number|add:'-1' %}"
+                            class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Previous
+                        </a>
+                        {% else %}
+                        <span></span>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-success btn-lg px-5">
+                            {% if question_number < total_questions %} Next <i class="bi bi-arrow-right ms-2"></i>
+                                {% else %}
+                                See Results <i class="bi bi-check-circle ms-2"></i>
+                                {% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Help Text -->
+        <p class="text-center text-muted small">
+            <i class="bi bi-lightbulb me-1"></i>
+            Choose the option that best describes you most of the time
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function () {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            this.querySelector('input[type="radio"]').checked = true;
+        });
+    });
+</script>
+{% endblock %}
