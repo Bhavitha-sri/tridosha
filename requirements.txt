@@ -4,4 +4,4 @@ django-crispy-forms==2.5
 crispy-bootstrap5==2025.6
 asgiref==3.11.1
 sqlparse==0.5.5
-tzdata==2025.2
+tzdata==2025.2requests==2.31.0

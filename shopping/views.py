@@ -1,9 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
-from .models import ShoppingList, ShoppingListItem
+from django.views.decorators.http import require_POST, require_http_methods
+from django.http import JsonResponse, HttpResponse
+from django.contrib import messages
+from .models import ShoppingList, ShoppingListItem, PantryStaple
 from .utils import generate_shopping_list, get_pantry_staples
 from meal_plans.models import MealPlan
+import csv
+from datetime import datetime
 
 @login_required
 def shopping_dashboard(request):
@@ -69,8 +73,15 @@ def toggle_item(request, item_id):
     item.is_checked = not item.is_checked
     item.save()
     
-    # Check if all items are done to maybe mark list as completed?
-    # For now, just redirect back
+    # Return JSON for AJAX requests
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({
+            'status': 'success',
+            'is_checked': item.is_checked,
+            'item_id': item.id
+        })
+    
+    # Fallback for non-AJAX requests
     return redirect('shopping:list_detail', list_id=item.shopping_list.id)
 
 @login_required
@@ -97,7 +108,6 @@ def complete_list(request, list_id):
     shopping_list = get_object_or_404(ShoppingList, id=list_id, user=request.user)
     shopping_list.is_completed = True
     shopping_list.save()
-    from django.contrib import messages
     messages.success(request, f"List '{shopping_list.name}' has been archived.")
     return redirect('shopping:dashboard')
 
@@ -108,6 +118,92 @@ def delete_list(request, list_id):
     shopping_list = get_object_or_404(ShoppingList, id=list_id, user=request.user)
     name = shopping_list.name
     shopping_list.delete()
-    from django.contrib import messages
     messages.warning(request, f"List '{name}' has been deleted.")
     return redirect('shopping:dashboard')
+
+
+@login_required
+@require_http_methods(["POST"])
+def rename_list(request, list_id):
+    """Rename a shopping list"""
+    shopping_list = get_object_or_404(ShoppingList, id=list_id, user=request.user)
+    new_name = request.POST.get('new_name', '').strip()
+    
+    if new_name:
+        old_name = shopping_list.name
+        shopping_list.name = new_name
+        shopping_list.save()
+        messages.success(request, f"List renamed from '{old_name}' to '{new_name}'.")
+    else:
+        messages.error(request, "List name cannot be empty.")
+    
+    return redirect('shopping:list_detail', list_id=shopping_list.id)
+
+
+@login_required
+@require_POST
+def quick_add_staple(request, list_id):
+    """Quickly add a pantry staple to the shopping list"""
+    shopping_list = get_object_or_404(ShoppingList, id=list_id, user=request.user)
+    staple_id = request.POST.get('staple_id')
+    
+    try:
+        staple = PantryStaple.objects.get(id=staple_id)
+        
+        # Check if item already exists in the list
+        existing = ShoppingListItem.objects.filter(
+            shopping_list=shopping_list,
+            item_name__iexact=staple.item_name
+        ).first()
+        
+        if existing:
+            messages.info(request, f"'{staple.item_name}' is already on your list.")
+        else:
+            ShoppingListItem.objects.create(
+                shopping_list=shopping_list,
+                item_name=staple.item_name,
+                quantity='1',
+                category=staple.category,
+                notes=staple.description[:100] if staple.description else ''
+            )
+            messages.success(request, f"Added '{staple.item_name}' to your list.")
+    except PantryStaple.DoesNotExist:
+        messages.error(request, "Staple not found.")
+    
+    return redirect('shopping:list_detail', list_id=shopping_list.id)
+
+
+@login_required
+def export_list(request, list_id):
+    """Export shopping list to CSV"""
+    shopping_list = get_object_or_404(ShoppingList, id=list_id, user=request.user)
+    items = shopping_list.items.all().order_by('category', 'item_name')
+    
+    # Create CSV response
+    response = HttpResponse(content_type='text/csv')
+    filename = f"shopping_list_{shopping_list.name.replace(' ', '_')}_{datetime.now().strftime('%Y%m%d')}.csv"
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    
+    writer = csv.writer(response)
+    
+    # Header
+    writer.writerow(['Shopping List', shopping_list.name])
+    writer.writerow(['Created', shopping_list.created_at.strftime('%Y-%m-%d %H:%M')])
+    writer.writerow([])
+    
+    # Column headers
+    writer.writerow(['Item Name', 'Quantity', 'Category', 'Notes', 'Checked'])
+    
+    # Items
+    for item in items:
+        writer.writerow([
+            item.item_name,
+            item.quantity,
+            item.get_category_display(),
+            item.notes,
+            '✓' if item.is_checked else ''
+        ])
+    
+    return response
+
+

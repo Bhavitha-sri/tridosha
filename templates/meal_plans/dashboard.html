@@ -62,19 +62,22 @@
                                     <small class="text-muted text-uppercase fw-bold fs-7">Breakfast</small>
                                     {% with slot=day.slots.breakfast %}
                                     {% if slot and slot.recipe %}
-                                    <div class="mt-2">
-                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                            class="text-decoration-none text-dark fw-bold stretched-link">
-                                            {{ slot.recipe.name }}
-                                        </a>
-                                        <div class="d-flex gap-2 mt-1">
-                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
-                                            {% if slot.recipe.is_vegetarian %}
-                                            <small class="text-success" title="Vegetarian"><i
-                                                    class="bi bi-flower1"></i></small>
+                                        <div class="mt-2">
+                                            {% if slot.recipe.image %}
+                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
                                             {% endif %}
+                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                                class="text-decoration-none text-dark fw-bold stretched-link">
+                                                {{ slot.recipe.name }}
+                                            </a>
+                                            <div class="d-flex gap-2 mt-1">
+                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                                {% if slot.recipe.is_vegetarian %}
+                                                <small class="text-success" title="Vegetarian"><i
+                                                        class="bi bi-flower1"></i></small>
+                                                {% endif %}
+                                            </div>
                                         </div>
-                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}
@@ -88,15 +91,18 @@
                                     <small class="text-muted text-uppercase fw-bold fs-7">Lunch</small>
                                     {% with slot=day.slots.lunch %}
                                     {% if slot and slot.recipe %}
-                                    <div class="mt-2">
-                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                            class="text-decoration-none text-dark fw-bold stretched-link">
-                                            {{ slot.recipe.name }}
-                                        </a>
-                                        <div class="d-flex gap-2 mt-1">
-                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                        <div class="mt-2">
+                                            {% if slot.recipe.image %}
+                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
+                                            {% endif %}
+                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                                class="text-decoration-none text-dark fw-bold stretched-link">
+                                                {{ slot.recipe.name }}
+                                            </a>
+                                            <div class="d-flex gap-2 mt-1">
+                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                            </div>
                                         </div>
-                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}
@@ -110,15 +116,18 @@
                                     <small class="text-muted text-uppercase fw-bold fs-7">Dinner</small>
                                     {% with slot=day.slots.dinner %}
                                     {% if slot and slot.recipe %}
-                                    <div class="mt-2">
-                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                            class="text-decoration-none text-dark fw-bold stretched-link">
-                                            {{ slot.recipe.name }}
-                                        </a>
-                                        <div class="d-flex gap-2 mt-1">
-                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                        <div class="mt-2">
+                                            {% if slot.recipe.image %}
+                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
+                                            {% endif %}
+                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                                class="text-decoration-none text-dark fw-bold stretched-link">
+                                                {{ slot.recipe.name }}
+                                            </a>
+                                            <div class="d-flex gap-2 mt-1">
+                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                            </div>
                                         </div>
-                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}
