@@ -72,6 +72,23 @@ footer {
     color: #00c9ff;
 }
 
+/* Dosha border and background colors */
+.border-purple {
+    border-color: #667eea !important;
+}
+
+.bg-purple {
+    background-color: #667eea;
+}
+
+.bg-purple.bg-opacity-5 {
+    background-color: rgba(102, 126, 234, 0.05);
+}
+
+.text-purple {
+    color: #667eea;
+}
+
 /* Alert customization */
 .alert {
     border-radius: 10px;
@@ -91,6 +108,7 @@ footer {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -106,7 +124,7 @@ footer {
     .display-4 {
         font-size: 2rem;
     }
-    
+
     .lead {
         font-size: 1.1rem;
     }
@@ -151,4 +169,48 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #218838;
+}
+
+/* Premium Ayurvedic Card Styles */
+.ayurvedic-card {
+    background-color: #ffffff;
+    border: 1px solid #d4a373 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ayurvedic-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #d4a373, #2d5a27);
+}
+
+.ayurvedic-bg {
+    background-color: #fdfaf6;
+}
+
+.text-ayurvedic-dark {
+    color: #3e2723;
+}
+
+.btn-ayurvedic {
+    background-color: #2d5a27;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+}
+
+.btn-ayurvedic:hover {
+    background-color: #1b3a16;
+    color: white;
+    transform: scale(1.02);
 }

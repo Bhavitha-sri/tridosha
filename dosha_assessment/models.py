@@ -36,8 +36,13 @@ class Assessment(models.Model):
         ordering = ['-created_at']
     
     def __str__(self):
-        user_info = self.user.username if self.user else f"Anonymous ({self.session_key[:8]})"
-        return f"{user_info} - {self.created_at.strftime('%Y-%m-%d')}"
+        if self.user:
+            user_info = self.user.username
+        elif self.session_key:
+            user_info = f"Anonymous ({self.session_key[:8]})"
+        else:
+            user_info = "Anonymous (New Session)"
+        return f"{user_info} - {timezone.localtime(self.created_at).strftime('%Y-%m-%d')}"
     
     @property
     def primary_dosha_color(self):
@@ -55,9 +60,22 @@ class Assessment(models.Model):
         if not answers:
             return
         
-        vata_total = sum(a.question.vata_weight * a.selected_option for a in answers)
-        pitta_total = sum(a.question.pitta_weight * a.selected_option for a in answers)
-        kapha_total = sum(a.question.kapha_weight * a.selected_option for a in answers)
+        vata_total = 0
+        pitta_total = 0
+        kapha_total = 0
+        
+        for answer in answers:
+            try:
+                # Fetch the option to get the tendency scores
+                # We use the selected_option value as an ID to look it up
+                from .models import QuestionOption
+                option = QuestionOption.objects.get(id=answer.selected_option)
+                
+                vata_total += answer.question.vata_weight * option.vata_tendency
+                pitta_total += answer.question.pitta_weight * option.pitta_tendency
+                kapha_total += answer.question.kapha_weight * option.kapha_tendency
+            except QuestionOption.DoesNotExist:
+                continue
         
         total = vata_total + pitta_total + kapha_total
         if total > 0:

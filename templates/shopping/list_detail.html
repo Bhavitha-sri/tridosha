@@ -3,7 +3,7 @@
 {% block title %}{{ shopping_list.name }} - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5">
     <div class="container">
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -20,19 +20,24 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li><a class="dropdown-item" href="javascript:window.print()">
-                        <i class="bi bi-printer me-2"></i>Print List
-                    </a></li>
+                            <i class="bi bi-printer me-2"></i>Print List
+                        </a></li>
                     <li><a class="dropdown-item" href="{% url 'shopping:export' shopping_list.id %}">
-                        <i class="bi bi-download me-2"></i>Export to CSV
-                    </a></li>
-                    <li><hr class="dropdown-divider"></li>
+                            <i class="bi bi-download me-2"></i>Export to CSV
+                        </a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
                     <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#renameModal">
-                        <i class="bi bi-pencil me-2"></i>Rename
-                    </a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deleteModal">
-                        <i class="bi bi-trash me-2"></i>Delete
-                    </a></li>
+                            <i class="bi bi-pencil me-2"></i>Rename
+                        </a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
+                            data-bs-target="#deleteModal">
+                            <i class="bi bi-trash me-2"></i>Delete
+                        </a></li>
                 </ul>
             </div>
         </div>
@@ -63,9 +68,8 @@
                         <div class="list-group-item action-item d-flex align-items-center p-3 {% if item.is_checked %}bg-light text-muted{% endif %}"
                             data-item-id="{{ item.id }}">
                             <form class="me-3" data-toggle-form>
-                                <input type="checkbox" class="form-check-input fs-5 item-checkbox" 
-                                    data-item-id="{{ item.id }}"
-                                    {% if item.is_checked %}checked{% endif %}>
+                                <input type="checkbox" class="form-check-input fs-5 item-checkbox"
+                                    data-item-id="{{ item.id }}" {% if item.is_checked %}checked{% endif %}>
                             </form>
 
                             <div
@@ -108,10 +112,12 @@
                                     <span class="fw-bold small d-block">{{ staple.item_name }}</span>
                                     <span class="text-muted xsmall">{{ staple.get_category_display }}</span>
                                 </div>
-                                <form method="post" action="{% url 'shopping:add_staple' shopping_list.id %}" class="d-inline">
+                                <form method="post" action="{% url 'shopping:add_staple' shopping_list.id %}"
+                                    class="d-inline">
                                     {% csrf_token %}
                                     <input type="hidden" name="staple_id" value="{{ staple.id }}">
-                                    <button type="submit" class="btn btn-sm btn-outline-dark rounded-circle" title="Quick Add">
+                                    <button type="submit" class="btn btn-sm btn-outline-dark rounded-circle"
+                                        title="Quick Add">
                                         <i class="bi bi-plus"></i>
                                     </button>
                                 </form>
@@ -140,7 +146,7 @@
                 {% csrf_token %}
                 <div class="modal-body">
                     <label for="newName" class="form-label">New List Name</label>
-                    <input type="text" id="newName" name="new_name" class="form-control" 
+                    <input type="text" id="newName" name="new_name" class="form-control"
                         value="{{ shopping_list.name }}" required>
                 </div>
                 <div class="modal-footer">
@@ -189,21 +195,30 @@
             background-color: white;
             color: black;
         }
-        .navbar, .dropdown, .modal, footer, .sidebar-section {
+
+        .navbar,
+        .dropdown,
+        .modal,
+        footer,
+        .sidebar-section {
             display: none !important;
         }
+
         .container {
             width: 100%;
             padding: 0;
         }
+
         .card {
             page-break-inside: avoid;
             box-shadow: none;
             border: 1px solid #ddd;
         }
+
         .bg-light {
             background-color: white !important;
         }
+
         a {
             color: black;
             text-decoration: none;
@@ -212,38 +227,38 @@
 </style>
 
 <script>
-// AJAX Toggle Items
-document.querySelectorAll('.item-checkbox').forEach(checkbox => {
-    checkbox.addEventListener('change', function() {
-        const itemId = this.dataset.itemId;
-        const formData = new FormData();
-        
-        fetch(`{% url 'shopping:toggle_item' 999 %}`.replace('999', itemId), {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
-            },
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.status === 'success') {
-                // Update UI
-                const itemDiv = this.closest('.action-item');
-                const textDiv = itemDiv.querySelector('div.flex-grow-1');
-                
-                if (data.is_checked) {
-                    itemDiv.classList.add('bg-light', 'text-muted');
-                    textDiv.classList.add('text-decoration-line-through', 'opacity-50');
-                } else {
-                    itemDiv.classList.remove('bg-light', 'text-muted');
-                    textDiv.classList.remove('text-decoration-line-through', 'opacity-50');
-                }
-            }
-        })
-        .catch(error => console.error('Error:', error));
+    // AJAX Toggle Items
+    document.querySelectorAll('.item-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            const itemId = this.dataset.itemId;
+            const formData = new FormData();
+
+            fetch(`{% url 'shopping:toggle_item' 999 %}`.replace('999', itemId), {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Update UI
+                        const itemDiv = this.closest('.action-item');
+                        const textDiv = itemDiv.querySelector('div.flex-grow-1');
+
+                        if (data.is_checked) {
+                            itemDiv.classList.add('bg-light', 'text-muted');
+                            textDiv.classList.add('text-decoration-line-through', 'opacity-50');
+                        } else {
+                            itemDiv.classList.remove('bg-light', 'text-muted');
+                            textDiv.classList.remove('text-decoration-line-through', 'opacity-50');
+                        }
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        });
     });
-});
 </script>
 {% endblock %}

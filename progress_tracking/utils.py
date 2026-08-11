@@ -8,7 +8,7 @@ def calculate_weekly_averages(user, end_date=None):
     Calculate average scores for the past 7 days.
     """
     if end_date is None:
-        end_date = timezone.now().date()
+        end_date = timezone.localdate()
         
     start_date = end_date - timedelta(days=6)
     
@@ -36,9 +36,11 @@ def check_milestones(user):
     # 1. Consistent Tracking (7 days)
     recent_logs = SymptomLog.objects.filter(user=user).order_by('-log_date')[:7]
     if len(recent_logs) == 7:
-        # Check if consecutive (simplified check)
         is_consecutive = True
-        # Logic to check dates exactly could go here
+        for i in range(6):
+            if (recent_logs[i].log_date - recent_logs[i+1].log_date).days != 1:
+                is_consecutive = False
+                break
         
         if is_consecutive:
             _award_milestone(user, 'consistent_tracking', 'Week Streak!', 'Tracked symptoms for 7 consecutive days.')
@@ -67,7 +69,7 @@ def generate_weekly_report(user):
     """
     Generate or update the progress report for the current week.
     """
-    end_date = timezone.now().date()
+    end_date = timezone.localdate()
     start_date = end_date - timedelta(days=6)
     
     # Check if report already exists for this period

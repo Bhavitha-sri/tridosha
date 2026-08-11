@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to Tridosha</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; background-color: #fcf8f2; font-family: 'Georgia', 'Times New Roman', serif; color: #433e37;">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #fcf8f2;">
+        <tr>
+            <td align="center" style="padding: 40px 0;">
+                <table width="600" border="0" cellspacing="0" cellpadding="0"
+                    style="background-color: #ffffff; border: 1px solid #d4a373; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                    <!-- Header -->
+                    <tr>
+                        <td align="center"
+                            style="background-color: #fdfaf6; border-bottom: 2px solid #d4a373; padding: 40px 20px;">
+                            <h1 style="color: #2d5a27; margin: 0; font-size: 32px; letter-spacing: 1px;">🌿 Namaste, {{
+                                user.username }}</h1>
+                            <p style="color: #bc8a5f; font-style: italic; margin: 10px 0 0 0; font-size: 18px;">Your
+                                journey to Ayurvedic balance begins here.</p>
+                        </td>
+                    </tr>
+
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding: 40px 50px;">
+                            <div style="line-height: 1.7; font-size: 16px;">
+                                <p style="margin-bottom: 25px;">We are honored to accompany you on your path to
+                                    wellness. At <strong>Tridosha</strong>, we believe that health is not just the
+                                    absence of disease, but a state of vibrant balance between body, mind, and spirit.
+                                </p>
+
+                                <div
+                                    style="background-color: #f9f5f0; padding: 25px; border-radius: 8px; border-left: 5px solid #d4a373; margin: 30px 0;">
+                                    <h4 style="color: #2d5a27; margin-top: 0; margin-bottom: 10px;">Your First Step: The
+                                        Assessment</h4>
+                                    <p style="margin: 0; font-style: italic;">"Health is the result of living in harmony
+                                        with your unique nature."</p>
+                                    <p style="margin: 10px 0 0 0;">Discover your Dosha (Vata, Pitta, or Kapha) to
+                                        receive personalized nutrition and routine guidance.</p>
+                                </div>
+
+                                <h3
+                                    style="color: #2d5a27; border-bottom: 1px solid #e8decb; padding-bottom: 8px; margin-bottom: 20px;">
+                                    Discover Within:</h3>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                    <tr>
+                                        <td width="30" valign="top"
+                                            style="color: #d4a373; font-weight: bold; font-size: 20px;">•</td>
+                                        <td style="padding-bottom: 15px;"><strong>Personalized Nutrition:</strong>
+                                            Recipes crafted to balance your unique Dosha.</td>
+                                    </tr>
+                                    <tr>
+                                        <td width="30" valign="top"
+                                            style="color: #d4a373; font-weight: bold; font-size: 20px;">•</td>
+                                        <td style="padding-bottom: 15px;"><strong>Seasonal Rhythms:</strong> Living in
+                                            sync with nature's ever-changing cycles.</td>
+                                    </tr>
+                                    <tr>
+                                        <td width="30" valign="top"
+                                            style="color: #d4a373; font-weight: bold; font-size: 20px;">•</td>
+                                        <td style="padding-bottom: 15px;"><strong>Daily Sādhana:</strong> Ancient
+                                            morning and evening rituals for modern vitality.</td>
+                                    </tr>
+                                </table>
+
+                                <div style="text-align: center; margin-top: 50px;">
+                                    <a href="{{ site_url }}{% url 'dosha_assessment:quiz_intro' %}"
+                                        style="background-color: #2d5a27; color: #ffffff; padding: 18px 35px; text-decoration: none; border-radius: 2px; font-weight: bold; display: inline-block; font-size: 16px; box-shadow: 0 4px 10px rgba(45, 90, 39, 0.2);">Begin
+                                        Your First Assessment</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center"
+                            style="background-color: #fdfaf6; border-top: 1px solid #e8decb; padding: 30px 20px; color: #8c857d; font-size: 14px;">
+                            <p style="margin: 0; font-style: italic;">"May all beings be happy and balanced."</p>
+                            <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; width: 100px;">
+                            </div>
+                            <p style="margin-top: 15px;">&copy; 2026 Tridosha Wellness. All rights reserved.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

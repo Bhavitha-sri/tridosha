@@ -6,52 +6,109 @@
     <title>Meal Reminder</title>
 </head>
 
-<body style="margin: 0; padding: 0; background-color: #f4f7f6;">
-    <div
-        style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9fbfd; border-radius: 12px; border: 1px solid #e0e6ed;">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #2c3e50; margin-bottom: 10px;">Nutrition Reminder</h1>
-            <p style="color: #7f8c8d; font-size: 16px;">Time for your Ayurvedic {{ meal_type|title }}</p>
-        </div>
+<body
+    style="margin: 0; padding: 0; background-color: #fcf8f2; font-family: 'Georgia', 'Times New Roman', serif; color: #433e37;">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #fcf8f2;">
+        <tr>
+            <td align="center" style="padding: 40px 0;">
+                <table width="600" border="0" cellspacing="0" cellpadding="0"
+                    style="background-color: #ffffff; border: 1px solid #d4a373; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden;">
+                    <!-- Header -->
+                    <tr>
+                        <td align="center"
+                            style="background-color: #fdfaf6; border-bottom: 2px solid #d4a373; padding: 30px 20px;">
+                            <h2 style="color: #2d5a27; margin: 0; font-size: 24px; letter-spacing: 1px;">🌿 Wellness
+                                Reminder</h2>
+                            <p style="color: #bc8a5f; margin: 5px 0 0 0; font-size: 16px;">Time for your Ayurvedic {{
+                                meal_type|title }}</p>
+                        </td>
+                    </tr>
 
-        <div
-            style="background-color: #ffffff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-            {% if recipe %}
-            <h2 style="color: #1a1a1a; margin-top: 0;">{{ recipe.name }}</h2>
-            <p style="color: #555; line-height: 1.6; font-style: italic;">"{{ recipe.description }}"</p>
-            {% else %}
-            <h2 style="color: #1a1a1a; margin-top: 0;">Your Scheduled Meal</h2>
-            <p style="color: #555; line-height: 1.6;">Follow your personalized nutrition plan to maintain your Ayurvedic
-                balance.</p>
-            {% endif %}
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding: 40px 50px;">
+                            <div style="line-height: 1.7; font-size: 16px;">
+                                {% if recipe %}
+                                <div style="text-align: center; margin-bottom: 30px;">
+                                    <h1 style="color: #1a1a1a; margin-top: 0; font-size: 28px;">{{ recipe.name }}</h1>
+                                    <div
+                                        style="width: 50px; height: 1px; background-color: #d4a373; margin: 15px auto;">
+                                    </div>
+                                    <p style="color: #665c54; font-style: italic; font-size: 18px; margin: 0;">"{{
+                                        recipe.description }}"</p>
+                                </div>
 
-            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
-                <p><strong>Scheduled Time:</strong> {{ scheduled_time|time:"H:i" }}</p>
-                {% if recipe %}
-                <p><strong>Cuisine:</strong> {{ recipe.cuisine|title }}</p>
-                {% endif %}
-            </div>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="15"
+                                    style="background-color: #fdfaf6; border-radius: 8px; margin-bottom: 30px;">
+                                    <tr>
+                                        <td width="50%" align="center" style="border-right: 1px solid #e8decb;">
+                                            <span
+                                                style="display: block; color: #bc8a5f; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Scheduled
+                                                Time</span>
+                                            <span
+                                                style="display: block; color: #2d5a27; font-size: 22px; font-weight: bold;">{{
+                                                scheduled_time|time:"H:i" }}</span>
+                                        </td>
+                                        <td width="50%" align="center">
+                                            <span
+                                                style="display: block; color: #bc8a5f; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Cuisine
+                                                Style</span>
+                                            <span
+                                                style="display: block; color: #2d5a27; font-size: 22px; font-weight: bold;">{{
+                                                recipe.cuisine|title }}</span>
+                                        </td>
+                                    </tr>
+                                </table>
 
-            <div style="margin-top: 30px; text-align: center;">
-                {% if recipe %}
-                <a href="{{ site_url }}{% url 'recipes:recipe_detail' recipe.id %}"
-                    style="background-color: #ffc107; color: #000; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
-                    View Full Recipe
-                </a>
-                {% else %}
-                <a href="{{ site_url }}{% url 'accounts:dashboard' %}"
-                    style="background-color: #ffc107; color: #000; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
-                    View Nutrition Plan
-                </a>
-                {% endif %}
-            </div>
-        </div>
+                                <div style="text-align: center;">
+                                    <a href="{{ site_url }}{% url 'recipes:recipe_detail' recipe.id %}"
+                                        style="background-color: #2d5a27; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 2px; font-weight: bold; display: inline-block; font-size: 16px;">View
+                                        Full Recipe</a>
+                                </div>
+                                {% else %}
+                                <div style="text-align: center; margin-bottom: 30px;">
+                                    <h1 style="color: #1a1a1a; margin-top: 0; font-size: 28px;">Your Scheduled Meal</h1>
+                                    <div
+                                        style="width: 50px; height: 1px; background-color: #d4a373; margin: 15px auto;">
+                                    </div>
+                                    <p style="color: #665c54; line-height: 1.6;">Follow your personalized nutrition plan
+                                        to maintain your Ayurvedic balance and vitality today.</p>
+                                </div>
 
-        <div style="margin-top: 30px; font-size: 14px; color: #95a5a6; text-align: center;">
-            <p>Stay mindful, eat with gratitude.</p>
-            <p>You received this because you enabled meal reminders in your Tridosha profile.</p>
-        </div>
-    </div>
+                                <div
+                                    style="text-align: center; background-color: #fdfaf6; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                                    <span
+                                        style="display: block; color: #bc8a5f; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Scheduled
+                                        Delivery</span>
+                                    <span style="display: block; color: #2d5a27; font-size: 22px; font-weight: bold;">{{
+                                        scheduled_time|time:"H:i" }}</span>
+                                </div>
+
+                                <div style="text-align: center;">
+                                    <a href="{{ site_url }}{% url 'accounts:dashboard' %}"
+                                        style="background-color: #2d5a27; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 2px; font-weight: bold; display: inline-block; font-size: 16px;">View
+                                        Dashboard</a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center"
+                            style="background-color: #fdfaf6; border-top: 1px solid #e8decb; padding: 30px 20px; color: #8c857d; font-size: 14px;">
+                            <p style="margin: 0; font-style: italic;">"Eat with gratitude, digest with ease."</p>
+                            <p style="margin-top: 15px; font-size: 12px; line-height: 1.4;">You received this because
+                                you enabled meal reminders in your Tridosha profile. If you wish to change these
+                                settings, please <a href="{{ site_url }}{% url 'user_profiles:detail' %}"
+                                    style="color: #2d5a27; text-decoration: underline;">visit your profile</a>.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>

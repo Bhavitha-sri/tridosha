@@ -5,7 +5,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 
 class UserProfile(models.Model):
     """Extended user profile with personal health information"""
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='userprofile')
     
     # Basic Information
     age = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(120)])
@@ -72,6 +72,12 @@ class UserProfile(models.Model):
         if self.height_cm and self.weight_kg:
             height_m = self.height_cm / 100
             self.bmi = round(self.weight_kg / (height_m ** 2), 2)
+        
+        # Auto-set season if not provided
+        if not self.current_season:
+            from seasonal_guidance.utils import get_current_season_key
+            self.current_season = get_current_season_key()
+            
         super().save(*args, **kwargs)
     
     def calculate_completion(self):

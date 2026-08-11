@@ -12,7 +12,7 @@ class Command(BaseCommand):
     help = 'Send email reminders for upcoming meals'
 
     def handle(self, *args, **options):
-        now = timezone.now()
+        now = timezone.localtime(timezone.now())
         today = now.date()
         current_time = now.time()
         
@@ -80,7 +80,7 @@ class Command(BaseCommand):
                                 'meal_type': slot.get_meal_type_display(),
                                 'recipe': slot.recipe,
                                 'scheduled_time': scheduled_time,
-                                'site_url': 'http://localhost:8000', # In production, use real URL
+                                'site_url': settings.SITE_URL,
                             }
                             html_message = render_to_string('emails/meal_reminder.html', context)
                             

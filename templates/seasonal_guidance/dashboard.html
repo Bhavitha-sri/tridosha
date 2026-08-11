@@ -3,61 +3,78 @@
 {% block title %}Seasonal Guidance - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5">
     <div class="container">
         <!-- Header -->
         <div class="row text-center mb-5">
             <div class="col-lg-8 mx-auto">
-                <h1 class="display-4 fw-bold text-success mb-3">Seasonal Wisdom</h1>
-                <p class="lead text-muted">
-                    Align your lifestyle with nature's rhythms (Ritucharya) and master your daily routine (Dinacharya).
+                <h1 class="display-4 fw-bold mb-3" style="font-family: 'Cinzel', serif; color: #1b3a16;">Seasonal Wisdom
+                </h1>
+                <p class="lead text-muted" style="font-family: 'Lora', serif;">
+                    Align your soul with the Eternal Rhythms (Ritucharya) and the Divine Daily Order (Dinacharya).
                 </p>
-                <div class="badge bg-primary fs-6 mt-2">{{ current_month }}</div>
+                <div class="badge bg-success px-4 py-2 fs-6 mt-2 shadow-sm"
+                    style="font-family: 'Cinzel', serif; border: 1px solid #d4a373;">{{ current_month }}</div>
+                <div class="mx-auto mt-4"
+                    style="width: 150px; height: 1px; background: linear-gradient(to right, transparent, #d4a373, transparent);">
+                </div>
             </div>
         </div>
 
         <!-- Current Season Highlight -->
         {% if current_season %}
-        <div class="card border-0 shadow-lg overflow-hidden mb-5">
+        <div class="card border-0 shadow-lg overflow-hidden mb-5 ayurvedic-card"
+            style="border: 1px solid #d4a373 !important;">
             <div class="row g-0">
-                <div class="col-md-5 bg-success bg-opacity-10 d-flex align-items-center justify-content-center p-5">
+                <div class="col-md-5 d-flex align-items-center justify-content-center p-5"
+                    style="background: linear-gradient(135deg, #1b3a16 0%, #2b1d1a 100%); color: #efebe9;">
                     <div class="text-center">
-                        <i class="bi bi-sun display-1 text-success mb-3"></i>
-                        <h2 class="fw-bold text-success">Current Season</h2>
-                        <h3 class="display-6">{{ current_season.get_season_display }}</h3>
+                        <i class="bi bi-brightness-high display-1 mb-3" style="color: #d4a373;"></i>
+                        <h2 class="fw-bold" style="font-family: 'Cinzel', serif;">Present Cycle</h2>
+                        <h3 class="display-5" style="font-family: 'Cinzel', serif; color: #d4a373;">{{
+                            current_season.get_season_display }}</h3>
                     </div>
                 </div>
                 <div class="col-md-7">
                     <div class="card-body p-5">
-                        <h4 class="card-title fw-bold mb-3">What to expect</h4>
-                        <p class="card-text lead text-muted mb-4">
+                        <h4 class="card-title fw-bold mb-3" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                            Nature's Invitation</h4>
+                        <p class="card-text lead text-muted mb-4" style="font-family: 'Lora', serif;">
                             {{ current_season.description|truncatewords:30 }}
                         </p>
 
                         <div class="row g-3 mb-4">
                             <div class="col-sm-6">
                                 <div class="d-flex align-items-center">
-                                    <i class="bi bi-droplet-half fs-4 text-primary me-3"></i>
+                                    <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3">
+                                        <i class="bi bi-wind fs-4 text-success"></i>
+                                    </div>
                                     <div>
-                                        <small class="text-muted text-uppercase fw-bold">Dominant Dosha</small>
-                                        <h6 class="mb-0">{{ current_season.get_dominant_dosha_display }}</h6>
+                                        <small class="text-muted text-uppercase fw-bold"
+                                            style="font-size: 0.7rem; letter-spacing: 1px;">Rising Dosha</small>
+                                        <h6 class="mb-0 fw-bold">{{ current_season.get_dominant_dosha_display }}</h6>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="d-flex align-items-center">
-                                    <i class="bi bi-basket fs-4 text-warning me-3"></i>
+                                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3">
+                                        <i class="bi bi-stars fs-4 text-warning"></i>
+                                    </div>
                                     <div>
-                                        <small class="text-muted text-uppercase fw-bold">Focus Taste</small>
-                                        <h6 class="mb-0">{{ current_season.recommended_tastes|truncatechars:20 }}</h6>
+                                        <small class="text-muted text-uppercase fw-bold"
+                                            style="font-size: 0.7rem; letter-spacing: 1px;">Nourishing Rasa</small>
+                                        <h6 class="mb-0 fw-bold">{{ current_season.recommended_tastes|truncatechars:20
+                                            }}</h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <a href="{% url 'seasonal_guidance:season_detail' current_season.season %}"
-                            class="btn btn-success btn-lg">
-                            View Full Seasonal Guide
+                            class="btn btn-success btn-lg px-5 py-3 shadow-sm rounded-pill"
+                            style="font-family: 'Cinzel', serif; border: 2px solid #d4a373;">
+                            Deepen Your Knowledge
                         </a>
                     </div>
                 </div>

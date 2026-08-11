@@ -58,26 +58,29 @@
                         <div class="row g-3">
                             <!-- Breakfast -->
                             <div class="col-md-4">
-                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
-                                    <small class="text-muted text-uppercase fw-bold fs-7">Breakfast</small>
+                                <div
+                                    class="p-3 rounded-3 h-100 position-relative hover-lift {% if slot.recipe.vata_effect == 'balances' %}border-start border-4 border-purple bg-purple bg-opacity-5{% elif slot.recipe.pitta_effect == 'balances' %}border-start border-4 border-danger bg-danger bg-opacity-5{% elif slot.recipe.kapha_effect == 'balances' %}border-start border-4 border-info bg-info bg-opacity-5{% else %}bg-light{% endif %}">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Morning Breakfast</small>
                                     {% with slot=day.slots.breakfast %}
                                     {% if slot and slot.recipe %}
-                                        <div class="mt-2">
-                                            {% if slot.recipe.image %}
-                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
+                                    <div class="mt-2">
+                                        {% if slot.recipe.image %}
+                                        <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image"
+                                            class="img-fluid rounded mb-2"
+                                            style="max-height:120px; object-fit:cover; width:100%;">
+                                        {% endif %}
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
+                                            {% if slot.recipe.is_vegetarian %}
+                                            <small class="text-success" title="Vegetarian"><i
+                                                    class="bi bi-flower1"></i></small>
                                             {% endif %}
-                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                                class="text-decoration-none text-dark fw-bold stretched-link">
-                                                {{ slot.recipe.name }}
-                                            </a>
-                                            <div class="d-flex gap-2 mt-1">
-                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
-                                                {% if slot.recipe.is_vegetarian %}
-                                                <small class="text-success" title="Vegetarian"><i
-                                                        class="bi bi-flower1"></i></small>
-                                                {% endif %}
-                                            </div>
                                         </div>
+                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}
@@ -87,22 +90,25 @@
 
                             <!-- Lunch -->
                             <div class="col-md-4">
-                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
-                                    <small class="text-muted text-uppercase fw-bold fs-7">Lunch</small>
+                                <div
+                                    class="p-3 rounded-3 h-100 position-relative hover-lift {% if slot.recipe.vata_effect == 'balances' %}border-start border-4 border-purple bg-purple bg-opacity-5{% elif slot.recipe.pitta_effect == 'balances' %}border-start border-4 border-danger bg-danger bg-opacity-5{% elif slot.recipe.kapha_effect == 'balances' %}border-start border-4 border-info bg-info bg-opacity-5{% else %}bg-light{% endif %}">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Midday Lunch</small>
                                     {% with slot=day.slots.lunch %}
                                     {% if slot and slot.recipe %}
-                                        <div class="mt-2">
-                                            {% if slot.recipe.image %}
-                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
-                                            {% endif %}
-                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                                class="text-decoration-none text-dark fw-bold stretched-link">
-                                                {{ slot.recipe.name }}
-                                            </a>
-                                            <div class="d-flex gap-2 mt-1">
-                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
-                                            </div>
+                                    <div class="mt-2">
+                                        {% if slot.recipe.image %}
+                                        <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }}"
+                                            class="img-fluid rounded mb-2"
+                                            style="max-height: 100px; object-fit: cover; width: 100%;">
+                                        {% endif %}
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link d-block mb-2">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
                                         </div>
+                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}
@@ -112,22 +118,25 @@
 
                             <!-- Dinner -->
                             <div class="col-md-4">
-                                <div class="p-3 bg-light rounded-3 h-100 position-relative hover-lift">
-                                    <small class="text-muted text-uppercase fw-bold fs-7">Dinner</small>
+                                <div
+                                    class="p-3 rounded-3 h-100 position-relative hover-lift {% if slot.recipe.vata_effect == 'balances' %}border-start border-4 border-purple bg-purple bg-opacity-5{% elif slot.recipe.pitta_effect == 'balances' %}border-start border-4 border-danger bg-danger bg-opacity-5{% elif slot.recipe.kapha_effect == 'balances' %}border-start border-4 border-info bg-info bg-opacity-5{% else %}bg-light{% endif %}">
+                                    <small class="text-muted text-uppercase fw-bold fs-7">Evening Dinner</small>
                                     {% with slot=day.slots.dinner %}
                                     {% if slot and slot.recipe %}
-                                        <div class="mt-2">
-                                            {% if slot.recipe.image %}
-                                                <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }} image" class="img-fluid rounded mb-2" style="max-height:120px; object-fit:cover; width:100%;">
-                                            {% endif %}
-                                            <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
-                                                class="text-decoration-none text-dark fw-bold stretched-link">
-                                                {{ slot.recipe.name }}
-                                            </a>
-                                            <div class="d-flex gap-2 mt-1">
-                                                <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
-                                            </div>
+                                    <div class="mt-2">
+                                        {% if slot.recipe.image %}
+                                        <img src="{{ slot.recipe.image.url }}" alt="{{ slot.recipe.name }}"
+                                            class="img-fluid rounded mb-2"
+                                            style="max-height: 100px; object-fit: cover; width: 100%;">
+                                        {% endif %}
+                                        <a href="{% url 'recipes:recipe_detail' slot.recipe.id %}"
+                                            class="text-decoration-none text-dark fw-bold stretched-link d-block mb-2">
+                                            {{ slot.recipe.name }}
+                                        </a>
+                                        <div class="d-flex gap-2 mt-1">
+                                            <small class="text-muted">{{ slot.recipe.prep_time_minutes }}m prep</small>
                                         </div>
+                                    </div>
                                     {% else %}
                                     <p class="text-muted fst-italic mt-2 mb-0">No meal planned</p>
                                     {% endif %}

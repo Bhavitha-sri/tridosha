@@ -5,43 +5,48 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero-section bg-gradient py-5"
-    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; background-color: lightgreen;">
+<section class="hero-section hero-ayurvedic py-5 border-bottom border-5"
+    style="border-color: #d4a373 !important;background-image: url(https://asset.gecdesigns.com/img/wallpapers/yoga-day-wallpaper-human-meditate-in-a-lotus-pose-yoga-activates-seven-chakras-with-a-beautiful-aura-background-sr20062417-cover.webp); height: 1000px;">
     <div class="container py-5">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                <h1 class="display-4 fw-bold mb-4">Discover Your Perfect Diet</h1>
-                <p class="lead mb-4">
-                    Personalized Ayurvedic diet recommendations based on your unique dosha profile.
-                    Balance your Vata, Pitta, and Kapha for optimal health and wellness.
+                <h1 class="display-3 fw-bold mb-4 text-white shadow-sm"
+                    style="font-family: 'Cinzel', serif; letter-spacing: 1px;">Discover Your Perfect Diet</h1>
+                <p class="lead mb-4 text-white opacity-90" style="font-family: 'Lora', serif; line-height: 1.8;">
+                    Empower your journey with personalized Ayurvedic wisdom. Discover a diet perfectly tailored to your
+                    unique dosha profile for true harmony of mind, body, and spirit.
                 </p>
                 <div class="d-flex gap-3">
-                    <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-light btn-lg px-4">
-                        Take Dosha Quiz
+                    <a href="{% url 'dosha_assessment:quiz_intro' %}"
+                        class="btn btn-light btn-lg px-4 shadow-lg rounded-3"
+                        style="font-family: 'Cinzel', serif; font-weight: 700; color: #1b3a16;">
+                        <i class="bi bi-patch-check me-2"></i>Take Dosha Quiz
                     </a>
-                    <a href="#learn-more" class="btn btn-outline-light btn-lg px-4">
+                    <a href="#learn-more" class="btn btn-outline-light btn-lg px-4 rounded-3"
+                        style="font-family: 'Cinzel', serif;">
                         Learn More
                     </a>
                 </div>
             </div>
             <div class="col-lg-6 text-center">
-                <div class="p-4">
-                    <h3 class="mb-3">🌿 Three Doshas</h3>
+                <div class="p-5 rounded-4 bg-white bg-opacity-10 backdrop-blur"
+                    style="border: 1px solid rgba(255,255,255,0.2);">
+                    <h3 class="mb-4 text-white fw-bold" style="font-family: 'Cinzel', serif;">🌿 The Three Doshas</h3>
                     <div class="d-flex justify-content-around mt-4">
-                        <div>
-                            <h1 class="display-1">💨</h1>
-                            <h5>Vata</h5>
-                            <p class="small">Air & Space</p>
+                        <div class="dosha-icon-group transition">
+                            <h1 class="display-2 mb-2">💨</h1>
+                            <h5 class="text-white fw-bold">Vata</h5>
+                            <p class="small text-white-50">Air & Space</p>
                         </div>
-                        <div>
-                            <h1 class="display-1">🔥</h1>
-                            <h5>Pitta</h5>
-                            <p class="small">Fire & Water</p>
+                        <div class="dosha-icon-group transition">
+                            <h1 class="display-2 mb-2">🔥</h1>
+                            <h5 class="text-white fw-bold">Pitta</h5>
+                            <p class="small text-white-50">Fire & Water</p>
                         </div>
-                        <div>
-                            <h1 class="display-1">🌊</h1>
-                            <h5>Kapha</h5>
-                            <p class="small">Earth & Water</p>
+                        <div class="dosha-icon-group transition">
+                            <h1 class="display-2 mb-2">🌊</h1>
+                            <h5 class="text-white fw-bold">Kapha</h5>
+                            <p class="small text-white-50">Earth & Water</p>
                         </div>
                     </div>
                 </div>
@@ -53,79 +58,45 @@
 <!-- Features Section -->
 <section id="learn-more" class="py-5">
     <div class="container">
-        <h2 class="text-center mb-5">How Tridosha Helps You</h2>
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3" style="font-family: 'Cinzel', serif;">Holistic Wellness Path</h2>
+            <div class="mx-auto" style="width: 80px; height: 3px; background-color: #d4a373;"></div>
+        </div>
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">📋</div>
-                        <h4 class="card-title">Personalized Assessment</h4>
-                        <p class="card-text">
-                            Take our comprehensive dosha quiz to understand your unique body-mind constitution
-                            and current imbalances.
+                <div class="card h-100 shadow-sm border-0 ayurvedic-card">
+                    <div class="card-body text-center p-5">
+                        <div class="display-4 mb-3">📜</div>
+                        <h4 class="card-title fw-bold" style="font-family: 'Cinzel', serif;">Personalized Assessment
+                        </h4>
+                        <p class="card-text text-muted">
+                            Understand your unique Prakriti (constitution) and Vikriti (current state) through our
+                            expert-guided quiz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- ... other feature cards ... -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 ayurvedic-card">
+                    <div class="card-body text-center p-5">
+                        <div class="display-4 mb-3">🥣</div>
+                        <h4 class="card-title fw-bold" style="font-family: 'Cinzel', serif;">Nutrient-Rich Plans</h4>
+                        <p class="card-text text-muted">
+                            Receive tailored recommendations for Superfoods that harmonize your internal energy and
+                            optimize digestion.
                         </p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">🥗</div>
-                        <h4 class="card-title">Custom Diet Plans</h4>
-                        <p class="card-text">
-                            Get tailored meal plans with foods to favor, limit, and avoid based on your dosha,
-                            season, and health goals.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">📊</div>
-                        <h4 class="card-title">Track Progress</h4>
-                        <p class="card-text">
-                            Monitor your symptoms, energy levels, digestion, and overall well-being to see
-                            how your diet impacts your health.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row g-4 mt-3">
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">📖</div>
-                        <h4 class="card-title">Recipe Library</h4>
-                        <p class="card-text">
-                            Access hundreds of Ayurvedic recipes tagged with dosha-balancing properties
-                            and seasonal recommendations.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">🛒</div>
-                        <h4 class="card-title">Shopping Lists</h4>
-                        <p class="card-text">
-                            Automatically generate shopping lists from your meal plans and get dosha-specific
-                            pantry staple recommendations.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body text-center p-4">
-                        <div class="display-4 mb-3">🌸</div>
-                        <h4 class="card-title">Seasonal Guidance</h4>
-                        <p class="card-text">
-                            Follow Ayurvedic seasonal routines (Ritucharya) with diet adjustments for
-                            year-round balance and health.
+                <div class="card h-100 shadow-sm border-0 ayurvedic-card">
+                    <div class="card-body text-center p-5">
+                        <div class="display-4 mb-3">📈</div>
+                        <h4 class="card-title fw-bold" style="font-family: 'Cinzel', serif;">Vibrant Progress</h4>
+                        <p class="card-text text-muted">
+                            Monitor your path to balance with intuitive tracking of your energy, sleep, and overall
+                            Ojas.
                         </p>
                     </div>
                 </div>
@@ -135,15 +106,23 @@
 </section>
 
 <!-- CTA Section -->
-<section class="bg-light py-5">
-    <div class="container text-center">
-        <h2 class="mb-4">Ready to Start Your Journey?</h2>
-        <p class="lead mb-4">
-            Take the first step towards better health with personalized Ayurvedic diet recommendations.
-        </p>
-        <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-success btn-lg px-5">
-            Take the Dosha Quiz Now
-        </a>
+<section class="py-5 my-5">
+    <div class="container">
+        <div class="card border-0 shadow-lg overflow-hidden rounded-5"
+            style="background: linear-gradient(135deg, #1b3a16 0%, #2b1d1a 100%);">
+            <div class="card-body p-5 text-center text-white">
+                <h2 class="display-5 fw-bold mb-3" style="font-family: 'Cinzel', serif;">Embrace Your Natural Balance
+                </h2>
+                <p class="lead mb-4 opacity-75 mx-auto" style="font-family: 'Lora', serif; max-width: 800px;">
+                    Join thousands who have rediscovered their health through the timeless principles of Ayurveda.
+                </p>
+                <a href="{% url 'dosha_assessment:quiz_intro' %}"
+                    class="btn btn-warning btn-lg px-5 py-3 shadow-lg rounded-pill"
+                    style="font-family: 'Cinzel', serif; font-weight: 700; color: #3e2723; border: 2px solid #d4a373;">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>Begin Your Journey
+                </a>
+            </div>
+        </div>
     </div>
 </section>
 

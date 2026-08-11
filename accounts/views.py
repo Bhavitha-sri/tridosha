@@ -3,8 +3,16 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.utils import timezone
+import datetime
+from datetime import timedelta, datetime
+from django.db.models import Q
 from dosha_assessment.models import Assessment
-
+from progress_tracking.models import SymptomLog, MilestoneAchievement
+from recipes.models import Recipe
+from seasonal_guidance.models import SeasonalGuidance, DailyRoutine
+from seasonal_guidance.utils import get_current_season_key
+from .forms import CustomUserCreationForm
 
 def signup(request):
     """User registration view"""
@@ -12,7 +20,7 @@ def signup(request):
         return redirect('accounts:dashboard')
     
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = CustomUserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
@@ -27,10 +35,33 @@ def signup(request):
                 except Assessment.DoesNotExist:
                     pass
             
+            # Send Welcome Email
+            try:
+                from django.core.mail import send_mail
+                from django.template.loader import render_to_string
+                from django.conf import settings
+                
+                context = {
+                    'user': user,
+                    'site_url': settings.SITE_URL,
+                }
+                html_message = render_to_string('emails/welcome.html', context)
+                
+                send_mail(
+                    subject='Welcome to Tridosha - Your Ayurvedic Journey Begins!',
+                    message=f'Namaste {user.username}, welcome to Tridosha! Your journey to wellness begins here.',
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    html_message=html_message,
+                    fail_silently=True,
+                )
+            except Exception:
+                pass # Don't block signup if email fails
+                
             messages.success(request, f'Welcome {user.username}! Your account has been created.')
             return redirect('accounts:dashboard')
     else:
-        form = UserCreationForm()
+        form = CustomUserCreationForm()
     
     return render(request, 'accounts/signup.html', {'form': form})
 
@@ -94,7 +125,6 @@ def dashboard(request):
     has_profile = hasattr(request.user, 'userprofile') and request.user.userprofile.is_complete
     
     # Get tracking stats
-    from progress_tracking.models import SymptomLog, MilestoneAchievement
     
     # Total logs
     total_logs = SymptomLog.objects.filter(user=request.user).count()
@@ -105,15 +135,12 @@ def dashboard(request):
     current_streak = 0
     if recent_logs:
         # Check if last log was today or yesterday to keep streak alive
-        from django.utils import timezone
-        import datetime
-        
-        today = timezone.now().date()
+        today = timezone.localdate()
         last_log_date = recent_logs[0].log_date
         
-        if last_log_date == today or last_log_date == today - datetime.timedelta(days=1):
+        if last_log_date == today or last_log_date == today - timedelta(days=1):
             current_streak = 1
-            check_date = last_log_date - datetime.timedelta(days=1)
+            check_date = last_log_date - timedelta(days=1)
             
             for log in recent_logs[1:]:
                 if log.log_date == check_date:
@@ -131,8 +158,7 @@ def dashboard(request):
     ).order_by('-achieved_at')[:3]
     
     # 14-Day Wellness Trend Data
-    from datetime import timedelta
-    today = timezone.now().date()
+    today = timezone.localdate()
     trend_days = []
     energy_data = []
     digestion_data = []
@@ -161,21 +187,7 @@ def dashboard(request):
             mood_data.append(None)
     
     # Get current season
-    from seasonal_guidance.models import SeasonalGuidance, DailyRoutine
-    month = timezone.now().month
-    if month in [3, 4]:
-        current_season_key = 'spring'
-    elif month in [5, 6]:
-        current_season_key = 'summer'
-    elif month in [7, 8]:
-        current_season_key = 'monsoon'
-    elif month in [9, 10]:
-        current_season_key = 'autumn'
-    elif month in [11, 12]:
-        current_season_key = 'early_winter'
-    else: # 1, 2
-        current_season_key = 'late_winter'
-        
+    current_season_key = get_current_season_key()
     current_season = SeasonalGuidance.objects.filter(season=current_season_key).first()
 
     # Get Daily Routine for user's dosha
@@ -186,16 +198,37 @@ def dashboard(request):
     if not user_routine:
         user_routine = DailyRoutine.objects.filter(dosha='general').first() or DailyRoutine.objects.first()
 
-    # Next Meal Logic
-    from recipes.models import Recipe
-    current_hour = timezone.now().hour
+    # Next Meal Logic - Synchronized with Daily Routine
+    current_time = timezone.localtime(timezone.now()).time()
     next_meal_type = 'breakfast'
-    if 10 <= current_hour < 15:
-        next_meal_type = 'lunch'
-    elif 15 <= current_hour < 20:
-        next_meal_type = 'dinner'
-    elif current_hour >= 20 or current_hour < 5:
-        next_meal_type = 'breakfast'
+    
+    # helper to convert string time like "8:00 AM" to time object
+    def parse_routine_time(time_str, default_hour):
+        try:
+            return datetime.strptime(time_str, '%I:%M %p').time()
+        except (ValueError, TypeError):
+            return datetime.strptime(f"{default_hour}:00", '%H:%M').time()
+
+    if user_routine:
+        b_time = parse_routine_time(user_routine.breakfast_time, 8)
+        l_time = parse_routine_time(user_routine.lunch_time, 13)
+        d_time = parse_routine_time(user_routine.dinner_time, 19)
+        
+        if current_time < b_time:
+            next_meal_type = 'breakfast'
+        elif current_time < l_time:
+            next_meal_type = 'lunch'
+        elif current_time < d_time:
+            next_meal_type = 'dinner'
+        else:
+            next_meal_type = 'breakfast' # Tomorrow
+    else:
+        # Fallback to hardcoded if no routine found
+        hour = current_time.hour
+        if 5 <= hour < 10: next_meal_type = 'breakfast'
+        elif 10 <= hour < 15: next_meal_type = 'lunch'
+        elif 15 <= hour < 20: next_meal_type = 'dinner'
+        else: next_meal_type = 'breakfast'
     
     # Suggest a recipe for next meal balancing user's dosha
     suggested_recipe = None

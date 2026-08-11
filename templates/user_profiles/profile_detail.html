@@ -3,7 +3,7 @@
 {% block title %}My Profile - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5">
     <div class="container">
         <div class="row mb-4 align-items-center">
             <div class="col-auto">
@@ -22,7 +22,8 @@
                 <p class="text-muted mb-0">Member since {{ user.date_joined|date:"M Y" }}</p>
             </div>
             <div class="col-auto">
-                <a href="{% url 'user_profiles:setup' %}" class="btn btn-outline-primary">
+                <a href="{% url 'user_profiles:setup' %}" class=
+                "btn btn-outline-primary">
                     <i class="bi bi-pencil me-2"></i>Edit Profile
                 </a>
             </div>

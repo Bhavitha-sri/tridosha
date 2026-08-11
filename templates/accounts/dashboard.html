@@ -3,26 +3,46 @@
 {% block title %}Dashboard - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5 fade-in ayurvedic-bg">
     <div class="container">
-        <div class="row mb-4">
-            <div class="col-lg-12">
-                <h1 class="display-5 fw-bold">Hello, {{ user.username|title }}! 👋</h1>
-                <p class="lead text-muted">Welcome to your wellness dashboard.</p>
+        <div class="row mb-5 align-items-end">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                    Namaste, {{ user.username|title }}! 🌿
+                </h1>
+                <p class="lead text-muted mb-0" style="font-family: 'Lora', serif;">Your journey of harmony and balance
+                    continues.</p>
+                <div class="mt-3"
+                    style="width: 120px; height: 4px; background: linear-gradient(90deg, #d4a373, transparent);"></div>
+            </div>
+            <div class="col-lg-4 text-md-end mt-4 mt-lg-0">
+                <div class="d-inline-block p-3 rounded-4 shadow-sm"
+                    style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(5px); border: 1px solid #d4a373;">
+                    <div id="celestial-clock" class="h2 mb-1 fw-bold"
+                        style="font-family: 'Cinzel', serif; color: #3e2723; letter-spacing: 2px;">--:--:--</div>
+                    <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <span id="current-date" class="small text-muted fw-bold text-uppercase"
+                            style="letter-spacing: 1px;"></span>
+                        <span id="dosha-period" class="badge px-3 py-2 rounded-pill"
+                            style="font-family: 'Cinzel', serif;">Calculating...</span>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Wellness Trends Chart -->
-        <div class="row g-4 mb-4">
+        <div class="row g-4 mb-5">
             <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0 fw-bold"><i class="bi bi-graph-up text-primary me-2"></i>Wellness Trends (Last
-                            14 Days)</h5>
-                        <div class="small text-muted">Your journey towards balance</div>
+                <div class="card border-0 shadow-lg ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div
+                        class="card-header bg-transparent py-4 px-4 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #3e2723;"><i
+                                class="bi bi-graph-up-arrow me-2"></i>Wellness Trends (14 Cycles)</h5>
+                        <div class="badge bg-success bg-opacity-10 text-success px-3 py-2"
+                            style="font-family: 'Cinzel', serif;">Ojas Vitality</div>
                     </div>
-                    <div class="card-body">
-                        <div style="height: 300px;">
+                    <div class="card-body p-4">
+                        <div style="height: 350px;">
                             <canvas id="mainWellnessChart"></canvas>
                         </div>
                     </div>
@@ -30,46 +50,57 @@
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mb-5">
             <!-- Dosha Profile (Enhanced) -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm overflow-hidden">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
-                                <i class="bi bi-clipboard-pulse text-primary fs-4"></i>
+                <div class="card h-100 border-0 shadow-sm ayurvedic-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex bg-success bg-opacity-10 p-4 rounded-circle mb-3">
+                                <i class="bi bi-person-heart text-success fs-2"></i>
                             </div>
-                            <h4 class="mb-0 fw-bold">Wellness Profile</h4>
+                            <h4 class="fw-bold" style="font-family: 'Cinzel', serif; color: #1b3a16;">Your Constitution
+                            </h4>
                         </div>
 
                         {% if latest_assessment %}
-                        <div class="mb-4">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-muted small">Primary Constitution:</span>
-                                <span
-                                    class="badge bg-{{ latest_assessment.primary_dosha_color|default:'primary' }} px-3 py-2">
-                                    {{ latest_assessment.primary_dosha|upper }}
-                                </span>
-                            </div>
-                            <p class="text-muted small mt-2">
-                                <i class="bi bi-calendar-event me-2"></i>Last assessed: {{
-                                latest_assessment.completed_at|date:"M d, Y" }}
-                            </p>
+                        <div class="p-4 rounded-4 mb-4 text-center"
+                            style="background: rgba(255, 255, 255, 0.4); border: 1px dashed #d4a373;">
+                            <span class="d-block text-muted small text-uppercase mb-2 fw-bold"
+                                style="letter-spacing: 1px;">Primary Nature</span>
+                            <span class="display-6 fw-bold d-block mb-1"
+                                style="font-family: 'Cinzel', serif; color: #3e2723;">
+                                {{ latest_assessment.primary_dosha|upper }}
+                            </span>
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>Last Wisdom: {{
+                                latest_assessment.completed_at|date:"M d" }}</small>
                         </div>
-                        <div class="d-grid gap-2">
+                        <div class="d-grid gap-3">
                             <a href="{% url 'dosha_assessment:quiz_results' latest_assessment.id %}"
-                                class="btn btn-primary">
-                                Full Wellness Analysis
+                                class="btn btn-dark shadow-sm py-3 rounded-pill"
+                                style="font-family: 'Cinzel', serif; font-weight: 700; background: #2b1d1a;">
+                                Explore Soul Pattern
                             </a>
-                            <a href="{% url 'dosha_assessment:quiz_intro' %}"
-                                class="btn btn-sm btn-outline-secondary">Retake Quiz</a>
+                            <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-sm btn-link text-muted"
+                                style="font-family: 'Lora', serif;">Retake Assessment</a>
                         </div>
                         {% else %}
-                        <div class="text-center py-3">
-                            <p class="text-muted mb-4">Start your journey by discovering your unique Ayurvedic
-                                constitution.</p>
-                            <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-primary w-100 py-2">
-                                Start Dosha Assessment
+                        <div class="p-4 rounded-4 mb-4 text-center"
+                            style="background: rgba(255, 255, 255, 0.4); border: 1px dashed #d4a373;">
+                            <span class="d-block text-muted small text-uppercase mb-2 fw-bold"
+                                style="letter-spacing: 1px;">Primary Nature</span>
+                            <span class="display-6 fw-bold d-block mb-1"
+                                style="font-family: 'Cinzel', serif; color: #3e2723;">
+                                BALANCED
+                            </span>
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Discovery Mode
+                                Active</small>
+                        </div>
+                        <div class="d-grid gap-3">
+                            <a href="{% url 'dosha_assessment:quiz_intro' %}"
+                                class="btn btn-success shadow-sm py-3 rounded-pill"
+                                style="font-family: 'Cinzel', serif; font-weight: 700;">
+                                Discover Your Soul Pattern
                             </a>
                         </div>
                         {% endif %}
@@ -79,73 +110,69 @@
 
             <!-- Profile Status -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
-                                <i class="bi bi-person text-success fs-4"></i>
+                <div class="card h-100 border-0 shadow-sm ayurvedic-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex bg-primary bg-opacity-10 p-4 rounded-circle mb-3">
+                                <i class="bi bi-compass text-primary fs-2"></i>
                             </div>
-                            <h4 class="mb-0">Your Profile</h4>
+                            <h4 class="fw-bold" style="font-family: 'Cinzel', serif; color: #1b3a16;">Daily Command</h4>
                         </div>
 
-                        {% if has_profile %}
-                        <p class="text-success mb-3"><i class="bi bi-check-circle-fill me-2"></i>Profile Completed</p>
-                        <div class="d-grid gap-2">
-                            <a href="{% url 'diet_recommendations:dashboard' %}" class="btn btn-success">
-                                <i class="bi bi-basket me-2"></i>My Diet Plan
+                        <div class="d-grid gap-3">
+                            <a href="{% url 'diet_recommendations:dashboard' %}"
+                                class="btn btn-outline-dark py-3 rounded-pill position-relative overflow-hidden transition"
+                                style="font-family: 'Cinzel', serif; font-weight: 700;">
+                                <i class="bi bi-basket me-2"></i>My Diet Path
                             </a>
-                            <a href="{% url 'meal_plans:dashboard' %}" class="btn btn-outline-success">
-                                <i class="bi bi-calendar-week me-2"></i>Meal Plan
+                            <a href="{% url 'meal_plans:dashboard' %}"
+                                class="btn btn-outline-dark py-3 rounded-pill transition"
+                                style="font-family: 'Cinzel', serif; font-weight: 700;">
+                                <i class="bi bi-calendar-range me-2"></i>Daily Ledger
                             </a>
-                            <a href="{% url 'progress_tracking:dashboard' %}" class="btn btn-outline-primary">
-                                <i class="bi bi-graph-up me-2"></i>Track Progress
+                            <a href="{% url 'progress_tracking:dashboard' %}"
+                                class="btn btn-outline-dark py-3 rounded-pill transition"
+                                style="font-family: 'Cinzel', serif; font-weight: 700;">
+                                <i class="bi bi-stars me-2"></i>Flow Tracker
                             </a>
-                            <a href="{% url 'shopping:dashboard' %}" class="btn btn-outline-success">
-                                <i class="bi bi-cart3 me-2"></i>Shopping List
+                            <a href="{% url 'shopping:dashboard' %}"
+                                class="btn btn-outline-dark py-3 rounded-pill transition"
+                                style="font-family: 'Cinzel', serif; font-weight: 700;">
+                                <i class="bi bi-cart3 me-2"></i>Provision List
                             </a>
-                            <a href="{% url 'user_profiles:detail' %}" class="btn btn-outline-secondary">View
-                                Profile</a>
                         </div>
-                        {% else %}
-                        <p class="text-muted mb-3">Set up your profile for better recommendations.</p>
-                        <a href="{% url 'user_profiles:setup' %}" class="btn btn-success w-100">Complete Profile</a>
-                        {% endif %}
                     </div>
                 </div>
             </div>
 
             <!-- Quick Stats -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="bg-warning bg-opacity-10 p-3 rounded-circle me-3">
-                                <i class="bi bi-star text-warning fs-4"></i>
+                <div class="card h-100 border-0 shadow-sm ayurvedic-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex bg-warning bg-opacity-10 p-4 rounded-circle mb-3">
+                                <i class="bi bi-trophy text-warning fs-2"></i>
                             </div>
-                            <h4 class="mb-0">Your Journey</h4>
+                            <h4 class="fw-bold" style="font-family: 'Cinzel', serif; color: #1b3a16;">Milestones</h4>
                         </div>
-                        <ul class="list-unstyled mb-0">
-                            <li class="mb-2">
-                                <i class="bi bi-fire text-danger me-2"></i>
-                                Current Streak: <strong>{{ current_streak|default:"0" }} days</strong>
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-journal-text text-primary me-2"></i>
-                                Total Logs: {{ total_logs|default:"0" }}
-                            </li>
-                            {% if recent_milestones %}
-                            <li class="mt-3">
-                                <small class="text-muted text-uppercase fw-bold">Recent Achievements</small>
-                                <ul class="list-unstyled mt-1 ps-3 border-start border-2">
-                                    {% for milestone in recent_milestones %}
-                                    <li class="mb-1 text-muted small">
-                                        <i class="bi bi-trophy text-warning me-1"></i> {{ milestone.title }}
-                                    </li>
-                                    {% endfor %}
-                                </ul>
-                            </li>
-                            {% endif %}
-                        </ul>
+                        <div class="vstack gap-4" style="font-family: 'Lora', serif;">
+                            <div class="d-flex align-items-center p-3 rounded-4"
+                                style="background: rgba(212, 163, 115, 0.1);">
+                                <div class="me-3"><i class="bi bi-fire text-danger fs-3"></i></div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Cycle Streak</h6>
+                                    <p class="mb-0 text-muted">{{ current_streak|default:"0" }} Sunlit Days</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-3 rounded-4"
+                                style="background: rgba(212, 163, 115, 0.1);">
+                                <div class="me-3"><i class="bi bi-journal-check text-primary fs-3"></i></div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Sacred Logs</h6>
+                                    <p class="mb-0 text-muted">{{ total_logs|default:"0" }} Entries Recorded</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -158,7 +185,9 @@
                 <div class="card h-100 border-0 shadow-sm overflow-hidden">
                     <div class="card-header bg-white border-0 py-3">
                         <h5 class="mb-0 fw-bold"><i class="bi bi-egg-fried text-warning me-2"></i>Ideal Next Meal: {{
-                            next_meal_type|title }}</h5>
+                            next_meal_type|title }} <span id="meal-countdown"
+                                class="badge bg-warning bg-opacity-10 text-dark ms-2 small"
+                                style="display:none;"></span></h5>
                     </div>
                     <div class="card-body p-0">
                         {% if suggested_recipe %}
@@ -248,13 +277,9 @@
                             </div>
                         </div>
                         <div class="mt-2">
-                            <a href="{% url 'seasonal_guidance:routine_detail' user_routine.id %}"
+                            <a href="{% url 'seasonal_guidance:routine_detail' user_routine.dosha %}"
                                 class="btn btn-sm btn-outline-success w-100">View Full Daily Schedule</a>
                         </div>
-                        {% else %}
-                        <p class="text-muted">Take the assessment to see your personalized routine.</p>
-                        <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-outline-primary">Take
-                            Assessment</a>
                         {% endif %}
                     </div>
                 </div>
@@ -266,7 +291,7 @@
         <div class="row mb-4">
             <div class="col-12">
                 <div class="card border-0 shadow-sm overflow-hidden"
-                    style="background: linear-gradient(135deg, #198754 0%, #20c997 100%); color: white;">
+                    style="background: linear-gradient(135deg, #1b3a16 0%, #2d5a27 100%); color: white;">
                     <div class="card-body p-4">
                         <div class="row align-items-center">
                             <div class="col-md-8">
@@ -282,7 +307,7 @@
                                 </div>
                             </div>
                             <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                                <a href="{% url 'seasonal_guidance:season_detail' current_season.id %}"
+                                <a href="{% url 'seasonal_guidance:season_detail' current_season.season %}"
                                     class="btn btn-light px-4 shadow-sm">
                                     Full Seasonal Guide <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
@@ -335,80 +360,154 @@
         {% endif %}
 
     </div>
-</section>
+    {% endblock %}
 
-{% block extra_js %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-{{ chart_labels|json_script:"main-chart-labels" }}
-{{ energy_data|json_script:"main-energy-data" }}
-{{ digestion_data|json_script:"main-digestion-data" }}
-{{ mood_data|json_script:"main-mood-data" }}
+    {% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {{ chart_labels|json_script:"main-chart-labels" }}
+    {{ energy_data|json_script:"main-energy-data" }}
+    {{ digestion_data|json_script:"main-digestion-data" }}
+    {{ mood_data|json_script:"main-mood-data" }}
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const ctx = document.getElementById('mainWellnessChart')?.getContext('2d');
-        if (!ctx) return;
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Wellness Chart Logic ---
+            const ctx = document.getElementById('mainWellnessChart')?.getContext('2d');
+            if (ctx) {
+                const labels = JSON.parse(document.getElementById('main-chart-labels').textContent);
+                const energyData = JSON.parse(document.getElementById('main-energy-data').textContent);
+                const digestionData = JSON.parse(document.getElementById('main-digestion-data').textContent);
+                const moodData = JSON.parse(document.getElementById('main-mood-data').textContent);
 
-        const labels = JSON.parse(document.getElementById('main-chart-labels').textContent);
-        const energyData = JSON.parse(document.getElementById('main-energy-data').textContent);
-        const digestionData = JSON.parse(document.getElementById('main-digestion-data').textContent);
-        const moodData = JSON.parse(document.getElementById('main-mood-data').textContent);
-
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Energy',
-                        data: energyData,
-                        borderColor: '#ffc107',
-                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.4,
-                        pointRadius: 4,
-                        spanGaps: true
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Energy',
+                                data: energyData,
+                                borderColor: '#ffc107',
+                                backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                pointRadius: 4,
+                                spanGaps: true
+                            },
+                            {
+                                label: 'Digestion',
+                                data: digestionData,
+                                borderColor: '#0d6efd',
+                                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                pointRadius: 4,
+                                spanGaps: true
+                            },
+                            {
+                                label: 'Mood',
+                                data: moodData,
+                                borderColor: '#198754',
+                                backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                pointRadius: 4,
+                                spanGaps: true
+                            }
+                        ]
                     },
-                    {
-                        label: 'Digestion',
-                        data: digestionData,
-                        borderColor: '#0d6efd',
-                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.4,
-                        pointRadius: 4,
-                        spanGaps: true
-                    },
-                    {
-                        label: 'Mood',
-                        data: moodData,
-                        borderColor: '#198754',
-                        backgroundColor: 'rgba(25, 135, 84, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.4,
-                        pointRadius: 4,
-                        spanGaps: true
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: { beginAtZero: true, max: 5, ticks: { stepSize: 1 }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+                            x: { grid: { display: false } }
+                        }
                     }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { position: 'top' }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 5,
-                        ticks: { stepSize: 1 },
-                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
-                    },
-                    x: { grid: { display: false } }
+                });
+            }
+
+            // --- Celestial Clock & Active Timings ---
+            function updateCelestialSystems() {
+                const now = new Date();
+                const clockEl = document.getElementById('celestial-clock');
+                const dateEl = document.getElementById('current-date');
+                const doshaEl = document.getElementById('dosha-period');
+
+                if (clockEl) {
+                    clockEl.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+                }
+                if (dateEl) {
+                    dateEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', month: 'short', day: 'numeric' });
+                }
+
+                // Active Dosha Period
+                const hour = now.getHours();
+                let period = "";
+                let color = "";
+                if (hour >= 2 && hour < 6) { period = "Vata Period"; color = "#6f42c1"; }
+                else if (hour >= 6 && hour < 10) { period = "Kapha Period"; color = "#198754"; }
+                else if (hour >= 10 && hour < 14) { period = "Pitta Period"; color = "#fd7e14"; }
+                else if (hour >= 14 && hour < 18) { period = "Vata Period"; color = "#6f42c1"; }
+                else if (hour >= 18 && hour < 22) { period = "Kapha Period"; color = "#198754"; }
+                else { period = "Pitta Period"; color = "#fd7e14"; }
+
+                if (doshaEl) {
+                    doshaEl.textContent = period;
+                    doshaEl.style.backgroundColor = color;
+                    doshaEl.style.color = "white";
+                    doshaEl.style.border = "none";
+                }
+
+                // Active Routine Highlighting
+                const routineItems = document.querySelectorAll('.col-lg-7 .d-flex.mb-3');
+                if (routineItems.length >= 4) {
+                    let index = -1;
+                    if (hour >= 5 && hour < 10) index = 0; // Morning
+                    else if (hour >= 10 && hour < 12) index = 1; // Exercise/Activity
+                    else if (hour >= 12 && hour < 18) index = 2; // Hydration/Day
+                    else index = 3; // Rest
+
+                    routineItems.forEach((el, i) => {
+                        if (i === index) {
+                            el.style.backgroundColor = "rgba(25, 135, 84, 0.08)";
+                            el.style.borderLeft = "4px solid #198754";
+                            el.style.paddingLeft = "15px";
+                            el.style.borderRadius = "10px";
+                        } else {
+                            el.style.backgroundColor = "transparent";
+                            el.style.borderLeft = "none";
+                            el.style.paddingLeft = "0";
+                        }
+                        el.style.transition = "all 0.4s ease";
+                    });
+                }
+
+                // Next Meal Countdown
+                const mealEl = document.getElementById('meal-countdown');
+                if (mealEl) {
+                    const nextType = "{{ next_meal_type }}";
+                    let targetHour = 8;
+                    if (nextType === 'lunch') targetHour = 13;
+                    else if (nextType === 'dinner') targetHour = 19;
+                    else if (nextType === 'breakfast') targetHour = 8;
+
+                    let targetDate = new Date();
+                    targetDate.setHours(targetHour, 0, 0, 0);
+                    if (targetDate < now) targetDate.setDate(targetDate.getDate() + 1);
+
+                    const diff = targetDate - now;
+                    const h = Math.floor(diff / 3600000);
+                    const min = Math.floor((diff % 3600000) / 60000);
+
+                    mealEl.textContent = `Begins in ${h}h ${min}m`;
+                    mealEl.style.display = 'inline-block';
                 }
             }
+
+            setInterval(updateCelestialSystems, 1000);
+            updateCelestialSystems();
         });
-    });
-</script>
-{% endblock %}
-{% endblock %}
+    </script>
+    {% endblock %}

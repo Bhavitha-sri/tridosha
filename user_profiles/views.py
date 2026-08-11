@@ -4,11 +4,12 @@ from django.contrib import messages
 from .models import UserProfile, DietaryPreference
 from .forms import UserProfileForm, DietaryPreferenceForm
 
+from accounts.forms import UserEmailForm
+
 @login_required
 def profile_setup(request):
     """Initial profile setup view"""
     # Get or create profile/preferences
-    # Get profile/preferences if they exist
     try:
         profile = UserProfile.objects.get(user=request.user)
     except UserProfile.DoesNotExist:
@@ -20,10 +21,13 @@ def profile_setup(request):
         diet_pref = None
     
     if request.method == 'POST':
+        user_form = UserEmailForm(request.POST, instance=request.user)
         profile_form = UserProfileForm(request.POST, request.FILES, instance=profile)
         diet_form = DietaryPreferenceForm(request.POST, instance=diet_pref)
         
-        if profile_form.is_valid() and diet_form.is_valid():
+        if user_form.is_valid() and profile_form.is_valid() and diet_form.is_valid():
+            user_form.save()
+            
             profile = profile_form.save(commit=False)
             profile.user = request.user
             profile.save()
@@ -38,10 +42,12 @@ def profile_setup(request):
             messages.success(request, 'Your profile has been updated successfully!')
             return redirect('accounts:dashboard')
     else:
+        user_form = UserEmailForm(instance=request.user)
         profile_form = UserProfileForm(instance=profile)
         diet_form = DietaryPreferenceForm(instance=diet_pref)
     
     context = {
+        'user_form': user_form,
         'profile_form': profile_form,
         'diet_form': diet_form,
         'is_setup': True
@@ -74,8 +80,12 @@ def test_reminder(request):
     command = Command(stdout=out)
     
     # We want to force it for the current user
-    # The command finds users with reminders enabled
-    profile = request.user.userprofile
+    try:
+        profile = request.user.userprofile
+    except UserProfile.DoesNotExist:
+        messages.warning(request, "Please create your profile first.")
+        return redirect('user_profiles:setup')
+
     if not profile.meal_reminders_enabled:
         messages.warning(request, "Please enable meal reminders in your profile settings first.")
         return redirect('user_profiles:detail')
@@ -93,34 +103,36 @@ def test_reminder(request):
     from meal_plans.models import MealPlan
     from django.utils import timezone
     
-    plan = MealPlan.objects.filter(user=request.user, start_date__lte=timezone.now().date(), end_date__gte=timezone.now().date()).first()
+    plan = MealPlan.objects.filter(user=request.user, start_date__lte=timezone.localdate(), end_date__gte=timezone.localdate()).first()
     
     if not plan:
         messages.warning(request, "You need an active meal plan for today to receive reminders.")
         return redirect('user_profiles:detail')
         
     # Get next meal
-    hour = timezone.now().hour
+    hour = timezone.localtime(timezone.now()).hour
     meal_type = 'breakfast'
     if 10 <= hour < 15: meal_type = 'lunch'
     elif 15 <= hour < 20: meal_type = 'dinner'
     
-    slot = plan.meal_slots.filter(meal_type=meal_type).first()
+    slot = plan.meal_slots.filter(meal_type=meal_type, date=timezone.localdate()).first()
     
+    from django.conf import settings
     context = {
         'user': request.user,
         'meal_type': meal_type,
         'recipe': slot.recipe if slot else None,
-        'time': timezone.now().strftime('%I:%M %p'),
+        'scheduled_time': timezone.localtime(timezone.now()), # Use a datetime object for the filter
+        'site_url': request.build_absolute_uri('/')[:-1],
     }
     
     html_message = render_to_string('emails/meal_reminder.html', context)
     
     send_mail(
-        f'Wellness Reminder: Time for your {meal_type.title()}!',
-        f'Hi {request.user.username}, it is time for your {meal_type} according to your Ayurvedic plan.',
-        None,
-        [request.user.email],
+        subject=f'Wellness Reminder: Time for your {meal_type.title()}!',
+        message=f'Hi {request.user.username}, it is time for your {meal_type} according to your Ayurvedic plan.',
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[request.user.email],
         html_message=html_message,
         fail_silently=False,
     )

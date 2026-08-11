@@ -1,112 +1,141 @@
 {% extends 'base.html' %}
-
-{% block title %}Report Details - Tridosha{% endblock %}
+{% block title %}Wisdom Report - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5 fade-in">
     <div class="container">
         <!-- Header -->
         <div class="row mb-5 align-items-center">
             <div class="col-lg-8">
                 <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-2">
-                        <li class="breadcrumb-item"><a href="{% url 'progress_tracking:dashboard' %}">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="{% url 'progress_tracking:history' %}">History</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Report Details</li>
+                    <ol class="breadcrumb mb-2" style="font-family: 'Cinzel', serif; font-size: 0.8rem;">
+                        <li class="breadcrumb-item"><a href="{% url 'progress_tracking:dashboard' %}"
+                                class="text-decoration-none text-muted">Vital Flow</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'progress_tracking:history' %}"
+                                class="text-decoration-none text-muted">Chronicles</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Wisdom</li>
                     </ol>
                 </nav>
-                <h1 class="display-5 fw-bold mb-1">Weekly Report</h1>
-                <p class="lead text-primary mb-0">
-                    {{ report.report_start_date|date:"F j" }} - {{ report.report_end_date|date:"F j, Y" }}
+                <h1 class="display-4 fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #1b3a16;">Weekly Wisdom
+                </h1>
+                <p class="lead text-muted" style="font-family: 'Lora', serif;">
+                    Cycle: {{ report.report_start_date|date:"F j" }} - {{ report.report_end_date|date:"F j, Y" }}
                 </p>
+                <div style="width: 100px; height: 3px; background-color: #d4a373;"></div>
             </div>
-            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <span class="badge bg-secondary p-2">Generated: {{ report.generated_at|date:"M d, Y" }}</span>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <span class="badge px-3 py-2 rounded-pill"
+                    style="background: rgba(212, 163, 115, 0.2); color: #3e2723; border: 1px solid #d4a373; font-family: 'Cinzel', serif;">
+                    Inscribed: {{ report.generated_at|date:"M d, Y" }}
+                </span>
             </div>
         </div>
 
         <!-- Metric Cards -->
         <div class="row g-4 mb-5">
+            <!-- Digestion (Agni) -->
             <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card h-100 border-0 shadow-lg text-center ayurvedic-card"
+                    style="border: 1px solid #d4a373 !important;">
                     <div class="card-body p-4">
                         <div class="mb-3">
-                            <i class="bi bi-droplet-half fs-1 text-success"></i>
+                            <i class="bi bi-fire fs-1" style="color: #d4a373;"></i>
                         </div>
-                        <h5 class="card-title text-muted text-uppercase small fw-bold">Digestion</h5>
-                        <p class="display-4 fw-bold mb-0 text-success">{{ report.avg_digestion_score|floatformat:1 }}
+                        <h5 class="text-muted text-uppercase small fw-bold mb-2 ls-1" style="font-size: 0.7rem;">Agni
+                            (Digestion)</h5>
+                        <p class="display-4 fw-bold mb-0" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                            {{ report.avg_digestion_score|floatformat:1 }}
                         </p>
-                        <small class="text-muted">out of 5.0</small>
+                        <small class="text-muted" style="font-family: 'Lora', serif;">out of 5.0</small>
                     </div>
                 </div>
             </div>
+            <!-- Energy (Prana) -->
             <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card h-100 border-0 shadow-lg text-center ayurvedic-card"
+                    style="border: 1px solid #d4a373 !important;">
                     <div class="card-body p-4">
                         <div class="mb-3">
-                            <i class="bi bi-lightning-charge fs-1 text-warning"></i>
+                            <i class="bi bi-wind fs-1" style="color: #d4a373;"></i>
                         </div>
-                        <h5 class="card-title text-muted text-uppercase small fw-bold">Energy</h5>
-                        <p class="display-4 fw-bold mb-0 text-warning">{{ report.avg_energy_level|floatformat:1 }}</p>
-                        <small class="text-muted">out of 5.0</small>
+                        <h5 class="text-muted text-uppercase small fw-bold mb-2 ls-1" style="font-size: 0.7rem;">Prana
+                            (Energy)</h5>
+                        <p class="display-4 fw-bold mb-0" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                            {{ report.avg_energy_level|floatformat:1 }}
+                        </p>
+                        <small class="text-muted" style="font-family: 'Lora', serif;">out of 5.0</small>
                     </div>
                 </div>
             </div>
+            <!-- Sleep (Nidra) -->
             <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card h-100 border-0 shadow-lg text-center ayurvedic-card"
+                    style="border: 1px solid #d4a373 !important;">
                     <div class="card-body p-4">
                         <div class="mb-3">
-                            <i class="bi bi-moon-stars fs-1 text-primary"></i>
+                            <i class="bi bi-moon-stars fs-1" style="color: #d4a373;"></i>
                         </div>
-                        <h5 class="card-title text-muted text-uppercase small fw-bold">Sleep</h5>
-                        <p class="display-4 fw-bold mb-0 text-primary">{{ report.avg_sleep_quality|floatformat:1 }}</p>
-                        <small class="text-muted">out of 5.0</small>
+                        <h5 class="text-muted text-uppercase small fw-bold mb-2 ls-1" style="font-size: 0.7rem;">Nidra
+                            (Sleep)</h5>
+                        <p class="display-4 fw-bold mb-0" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                            {{ report.avg_sleep_quality|floatformat:1 }}
+                        </p>
+                        <small class="text-muted" style="font-family: 'Lora', serif;">out of 5.0</small>
                     </div>
                 </div>
             </div>
+            <!-- Mood (Manas) -->
             <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card h-100 border-0 shadow-lg text-center ayurvedic-card"
+                    style="border: 1px solid #d4a373 !important;">
                     <div class="card-body p-4">
                         <div class="mb-3">
-                            <i class="bi bi-emoji-smile fs-1 text-info"></i>
+                            <i class="bi bi-flower1 fs-1" style="color: #d4a373;"></i>
                         </div>
-                        <h5 class="card-title text-muted text-uppercase small fw-bold">Mood</h5>
-                        <p class="display-4 fw-bold mb-0 text-info">{{ report.avg_mood_score|floatformat:1 }}</p>
-                        <small class="text-muted">out of 5.0</small>
+                        <h5 class="text-muted text-uppercase small fw-bold mb-2 ls-1" style="font-size: 0.7rem;">Manas
+                            (Mood)</h5>
+                        <p class="display-4 fw-bold mb-0" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                            {{ report.avg_mood_score|floatformat:1 }}
+                        </p>
+                        <small class="text-muted" style="font-family: 'Lora', serif;">out of 5.0</small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Insights Section -->
+        <!-- Insights -->
         <div class="row g-4">
             <div class="col-md-6">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-header bg-success bg-opacity-10 py-3">
-                        <h5 class="card-title mb-0 text-success fw-bold"><i
-                                class="bi bi-graph-up-arrow me-2"></i>Positive Changes</h5>
+                <div class="card h-100 border-0 shadow-lg ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div class="card-header bg-transparent py-3 border-0">
+                        <h5 class="card-title mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                            <i class="bi bi-stars me-2" style="color: #d4a373;"></i>Harmony Noted
+                        </h5>
                     </div>
-                    <div class="card-body p-4">
+                    <div class="card-body p-4 pt-0">
                         {% if report.positive_changes %}
-                        <p class="card-text">{{ report.positive_changes|linebreaks }}</p>
+                        <p class="card-text text-muted" style="font-family: 'Lora', serif; line-height: 1.8;">{{
+                            report.positive_changes|linebreaks }}</p>
                         {% else %}
-                        <p class="text-muted fst-italic">No specific positive changes noted this week.</p>
+                        <p class="text-muted fst-italic small">The flow is steady, but no specific peaks of harmony were
+                            noted.</p>
                         {% endif %}
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-header bg-warning bg-opacity-10 py-3">
-                        <h5 class="card-title mb-0 text-dark fw-bold"><i class="bi bi-exclamation-circle me-2"></i>Areas
-                            for Focus</h5>
+                <div class="card h-100 border-0 shadow-lg ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div class="card-header bg-transparent py-3 border-0">
+                        <h5 class="card-title mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #b8860b;">
+                            <i class="bi bi-compass me-2"></i>Areas for Balance
+                        </h5>
                     </div>
-                    <div class="card-body p-4">
+                    <div class="card-body p-4 pt-0">
                         {% if report.areas_for_improvement %}
-                        <p class="card-text">{{ report.areas_for_improvement|linebreaks }}</p>
+                        <p class="card-text text-muted" style="font-family: 'Lora', serif; line-height: 1.8;">{{
+                            report.areas_for_improvement|linebreaks }}</p>
                         {% else %}
-                        <p class="text-muted fst-italic">Keep up the great work! No specific areas triggered for
-                            improvement.</p>
+                        <p class="text-muted fst-italic small">Your path is balanced. Continue your current rituals.</p>
                         {% endif %}
                     </div>
                 </div>
@@ -115,13 +144,19 @@
 
         <!-- Actions -->
         {% if report.needs_recommendation_update %}
-        <div class="alert alert-info mt-5 d-flex align-items-center shadow-sm" role="alert">
-            <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+        <div class="alert mt-5 d-flex align-items-center shadow-lg border-0 rounded-4"
+            style="background: rgba(27, 58, 22, 0.05); border-left: 5px solid #1b3a16 !important;">
+            <i class="bi bi-info-circle-fill fs-3 me-3" style="color: #1b3a16;"></i>
             <div>
-                <h5 class="alert-heading fw-bold">Recommendation Update Available</h5>
-                <p class="mb-0">Based on your progress, we recommend updating your diet plan.</p>
-                <a href="{% url 'diet_recommendations:dashboard' %}" class="btn btn-sm btn-light mt-2 fw-bold">View New
-                    Recommendations</a>
+                <h5 class="alert-heading fw-bold" style="font-family: 'Cinzel', serif; color: #1b3a16;">Path Adjustment
+                    Suggested</h5>
+                <p class="mb-0 text-muted" style="font-family: 'Lora', serif;">The elements within have shifted. We
+                    recommend consulting updated food wisdom.</p>
+                <a href="{% url 'diet_recommendations:dashboard' %}"
+                    class="btn btn-sm btn-dark mt-2 fw-bold rounded-pill px-3"
+                    style="font-family: 'Cinzel', serif; background: #1b3a16; border-color: #1b3a16;">
+                    View Updated Wisdom
+                </a>
             </div>
         </div>
         {% endif %}

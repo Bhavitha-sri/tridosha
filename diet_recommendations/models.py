@@ -70,6 +70,7 @@ class Food(models.Model):
     # Additional info
     description = models.TextField(blank=True, help_text="Beginner-friendly description")
     health_benefits = models.TextField(blank=True)
+    image = models.ImageField(upload_to='foods/', blank=True, null=True)
     
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)

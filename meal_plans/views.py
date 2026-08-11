@@ -8,7 +8,7 @@ from .utils import generate_weekly_plan
 @login_required
 def meal_plan_dashboard(request):
     """Display current week's meal plan"""
-    today = timezone.now().date()
+    today = timezone.localdate()
     
     # Find active plan for today
     current_plan = MealPlan.objects.filter(
@@ -40,10 +40,21 @@ def meal_plan_dashboard(request):
             }
             formatted_plan_days.append(day_data)
             
+    # Get user's routine for wake up/sleep times
+    from seasonal_guidance.models import DailyRoutine
+    from dosha_assessment.models import Assessment
+    latest_assessment = Assessment.objects.filter(user=request.user, is_completed=True).order_by('-completed_at').first()
+    user_routine = None
+    if latest_assessment:
+        user_routine = DailyRoutine.objects.filter(dosha=latest_assessment.primary_dosha).first()
+    if not user_routine:
+        user_routine = DailyRoutine.objects.filter(dosha='general').first() or DailyRoutine.objects.first()
+
     context = {
         'current_plan': current_plan,
         'plan_days': formatted_plan_days,
-        'today': today
+        'today': today,
+        'user_routine': user_routine
     }
     return render(request, 'meal_plans/dashboard.html', context)
 
@@ -78,7 +89,7 @@ def print_plan(request, plan_id):
 def create_plan(request):
     """Generate a new meal plan starting today"""
     if request.method == 'POST':
-        start_date = timezone.now().date()
+        start_date = timezone.localdate()
         # Deactivate old overlapping plans if necessary, or just create new
         generate_weekly_plan(request.user, start_date)
         return redirect('meal_plans:dashboard')

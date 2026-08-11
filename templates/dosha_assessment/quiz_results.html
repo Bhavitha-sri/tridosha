@@ -1,212 +1,225 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Your Dosha Results - Tridosha{% endblock %}
+{% block title %}Your Infinite Nature - Tridosha{% endblock %}
 
 {% block extra_css %}
 <style>
     .dosha-bar {
-        height: 40px;
-        border-radius: 10px;
-        transition: all 0.6s ease;
-        position: relative;
-        overflow: hidden;
+        height: 12px;
+        border-radius: 20px;
+        transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(0, 0, 0, 0.05);
     }
 
-    .dosha-score {
-        font-size: 1.5rem;
-        font-weight: bold;
+    .dosha-progress {
+        height: 100%;
+        border-radius: 20px;
+        position: relative;
     }
 
     .dosha-card {
-        border-left: 5px solid;
-        transition: transform 0.3s ease;
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
 
     .dosha-card:hover {
-        transform: translateX(5px);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
     }
 
-    .dosha-vata {
-        border-left-color: #667eea;
+    .primary-nature-card {
+        background: linear-gradient(135deg, #1b3a16 0%, #2d5a27 100%);
+        color: white;
     }
 
-    .dosha-pitta {
-        border-left-color: #f5576c;
+    .vata-color {
+        color: #6f42c1;
     }
 
-    .dosha-kapha {
-        border-left-color: #00c9ff;
+    .vata-bg {
+        background-color: #6f42c1;
     }
 
-    .celebration {
-        animation: fadeInUp 0.8s ease;
+    .pitta-color {
+        color: #dc3545;
     }
 
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
+    .pitta-bg {
+        background-color: #dc3545;
+    }
 
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .kapha-color {
+        color: #0dcaf0;
+    }
+
+    .kapha-bg {
+        background-color: #0dcaf0;
+    }
+
+    .stat-pill {
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Results Header -->
-<section class="py-5 bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-    <div class="container text-center celebration">
-        <h1 class="display-4 fw-bold mb-3">🎉 Your Dosha Profile</h1>
-        <p class="lead mb-0">Based on your answers, here's your unique Ayurvedic constitution</p>
-    </div>
-</section>
-
-<!-- Dosha Scores -->
-<section class="py-5">
+<section class="py-5 fade-in ayurvedic-bg">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="card shadow-lg border-0 mb-5">
-                    <div class="card-body p-5">
-                        <h3 class="mb-4">Your Dosha Breakdown</h3>
+        <!-- Header -->
+        <div class="row mb-5 text-center">
+            <div class="col-lg-8 mx-auto">
+                <span class="badge px-4 py-2 rounded-pill bg-success bg-opacity-10 text-success mb-3"
+                    style="font-family: 'Cinzel', serif; letter-spacing: 1px;">Sacred Revelation</span>
+                <h1 class="display-3 fw-bold mb-3" style="font-family: 'Cinzel', serif; color: #1b3a16;">Your Elemental
+                    Nature</h1>
+                <p class="lead text-muted" style="font-family: 'Lora', serif;">The universe within you as revealed
+                    through the ancient wisdom of Tridosha.</p>
+                <div class="mx-auto mt-4"
+                    style="width: 150px; height: 1px; background: linear-gradient(to right, transparent, #d4a373, transparent);">
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-5">
+                <!-- Breakdown Card -->
+                <div class="card ayurvedic-card h-100 p-4 shadow-lg border-0">
+                    <div class="card-body">
+                        <h4 class="fw-bold mb-5"
+                            style="font-family: 'Cinzel', serif; color: #3e2723; border-bottom: 2px solid #f1f1f1; padding-bottom: 15px;">
+                            <i class="bi bi-diagram-3 me-2" style="color: #d4a373;"></i>The Elemental Balance
+                        </h4>
 
                         {% for dosha in doshas %}
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="mb-5">
+                            <div class="d-flex justify-content-between align-items-end mb-2">
                                 <div>
-                                    <h4 class="mb-0">
-                                        <span class="fs-2 me-2">{{ dosha.emoji }}</span>
-                                        {{ dosha.name }}
-                                    </h4>
-                                    <small class="text-muted">{{ dosha.description }}</small>
+                                    <div class="d-flex align-items-center mb-1">
+                                        <span class="fs-2 me-3">{{ dosha.emoji }}</span>
+                                        <h5 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                                            {{ dosha.name }}</h5>
+                                    </div>
+                                    <small class="text-muted d-block ms-5"
+                                        style="font-family: 'Lora', serif; font-style: italic;">{{ dosha.description
+                                        }}</small>
                                 </div>
-                                <div class="dosha-score text-{{ dosha.color }}">
-                                    {{ dosha.score }}%
-                                </div>
+                                <div class="h3 fw-bold mb-0 {{ dosha.name|lower }}-color"
+                                    style="font-family: 'Cinzel', serif;">{{ dosha.score }}%</div>
                             </div>
-                            <div class="progress" style="height: 30px;">
-                                <div class="progress-bar bg-{{ dosha.color }}" role="progressbar"
-                                    style="width: {{ dosha.score }}%" aria-valuenow="{{ dosha.score }}"
-                                    aria-valuemin="0" aria-valuemax="100">
-                                </div>
+                            <div class="dosha-bar">
+                                <div class="dosha-progress {{ dosha.name|lower }}-bg" style="width: 0%;"
+                                    data-width="{{ dosha.score }}%"></div>
                             </div>
                         </div>
                         {% endfor %}
                     </div>
                 </div>
+            </div>
 
-                <!-- Primary Dosha -->
-                <div class="card shadow-lg border-0 mb-4 dosha-card dosha-{{ primary_dosha.name|lower }}">
-                    <div class="card-body p-5">
-                        <div class="row align-items-center">
-                            <div class="col-md-2 text-center">
-                                <h1 class="display-1 mb-0">{{ primary_dosha.emoji }}</h1>
-                            </div>
-                            <div class="col-md-10">
-                                <span class="badge bg-success mb-2">Your Primary Dosha</span>
-                                <h2 class="mb-3">{{ primary_dosha.name }} Dominant ({{ primary_dosha.score }}%)</h2>
-                                <p class="lead mb-3">{{ primary_dosha.description }}</p>
+            <div class="col-lg-7">
+                <!-- Primary Dosha Card -->
+                <div class="card primary-nature-card h-100 shadow-lg border-0 overflow-hidden">
+                    <div class="card-body p-5 position-relative">
+                        <div style="position: absolute; right: -30px; top: -30px; font-size: 15rem; opacity: 0.1;">{{
+                            primary_dosha.emoji }}</div>
 
-                                <h5 class="mt-4 mb-3">Key Characteristics:</h5>
-                                <div class="row">
-                                    {% for characteristic in primary_dosha.characteristics %}
-                                    <div class="col-md-6 mb-2">
-                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
-                                        {{ characteristic }}
+                        <div class="position-relative">
+                            <span class="stat-pill mb-4 d-inline-block">Primary Constitution (Prakriti)</span>
+                            <h1 class="display-3 fw-bold mb-4" style="font-family: 'Cinzel', serif;">Dominant {{
+                                primary_dosha.name }}</h1>
+                            <p class="lead mb-5 opacity-90" style="font-family: 'Lora', serif; line-height: 1.8;">{{
+                                primary_dosha.description }}. Your system naturally operates with these characteristics,
+                                which represent your blueprint for optimal health and harmony.</p>
+
+                            <h5 class="fw-bold mb-4"
+                                style="font-family: 'Cinzel', serif; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px;">
+                                Primary Characteristics</h5>
+                            <div class="row g-4">
+                                {% for characteristic in primary_dosha.characteristics %}
+                                <div class="col-md-6">
+                                    <div
+                                        class="d-flex align-items-center bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-10">
+                                        <i class="bi bi-star-fill text-warning me-3"></i>
+                                        <span class="small fw-medium">{{ characteristic }}</span>
                                     </div>
-                                    {% endfor %}
                                 </div>
+                                {% endfor %}
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Secondary Dosha (if significant) -->
-                {% if secondary_dosha %}
-                <div class="card shadow border-0 mb-4 dosha-card dosha-{{ secondary_dosha.name|lower }}">
-                    <div class="card-body p-4">
-                        <div class="row align-items-center">
-                            <div class="col-md-2 text-center">
-                                <h1 class="display-3 mb-0">{{ secondary_dosha.emoji }}</h1>
-                            </div>
-                            <div class="col-md-10">
-                                <span class="badge bg-info mb-2">Secondary Dosha</span>
-                                <h4 class="mb-2">{{ secondary_dosha.name }} Influence ({{ secondary_dosha.score }}%)
-                                </h4>
-                                <p class="mb-0">{{ secondary_dosha.description }}</p>
-                            </div>
+            <!-- Recommendations Grid -->
+            <div class="col-12 mt-5">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card dosha-card text-center p-4">
+                            <div class="display-4 mb-4">🥗</div>
+                            <h5 class="fw-bold" style="font-family: 'Cinzel', serif;">Dietary Rituals</h5>
+                            <p class="text-muted small mb-4">Discover the specific tastes and foods that will pacify
+                                your dominant essence.</p>
+                            <a href="{% url 'diet_recommendations:dashboard' %}"
+                                class="btn btn-outline-success rounded-pill px-4">View Diet Path</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card dosha-card text-center p-4">
+                            <div class="display-4 mb-4">📖</div>
+                            <h5 class="fw-bold" style="font-family: 'Cinzel', serif;">Culinary Wisdom</h5>
+                            <p class="text-muted small mb-4">A curated collection of healing recipes balanced for your
+                                {{ primary_dosha.name }} nature.</p>
+                            <a href="{% url 'recipes:recipe_list' %}"
+                                class="btn btn-outline-success rounded-pill px-4">Explore Recipes</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card dosha-card text-center p-4">
+                            <div class="display-4 mb-4">🧘</div>
+                            <h5 class="fw-bold" style="font-family: 'Cinzel', serif;">Daily Disciplines</h5>
+                            <p class="text-muted small mb-4">Align your biological rhythms with the celestial cycles of
+                                the day.</p>
+                            <a href="{% url 'seasonal_guidance:dashboard' %}"
+                                class="btn btn-outline-success rounded-pill px-4">See Routine</a>
                         </div>
                     </div>
                 </div>
-                {% endif %}
+            </div>
 
-                <!-- What's Next -->
-                <div class="card shadow-lg border-0 bg-light">
-                    <div class="card-body p-5">
-                        <h3 class="mb-4">What's Next?</h3>
-                        <div class="row g-3">
-                            <div class="col-md-4">
-                                <div class="text-center">
-                                    <div class="display-4 mb-3">📋</div>
-                                    <h5>Create Profile</h5>
-                                    <p class="small text-muted">
-                                        Complete your health profile for personalized recommendations
-                                    </p>
-                                    {% if user.is_authenticated %}
-                                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-sm btn-outline-success">Go
-                                        to Dashboard</a>
-                                    {% else %}
-                                    <a href="{% url 'accounts:signup' %}" class="btn btn-sm btn-success">Save
-                                        Results</a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="text-center">
-                                    <div class="display-4 mb-3">🥗</div>
-                                    <h5>Get Diet Tips</h5>
-                                    <p class="small text-muted">
-                                        Discover foods that balance your dosha
-                                    </p>
-                                    <a href="#" class="btn btn-sm btn-outline-success">Coming Soon</a>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="text-center">
-                                    <div class="display-4 mb-3">📖</div>
-                                    <h5>Browse Recipes</h5>
-                                    <p class="small text-muted">
-                                        Find {{ primary_dosha.name }}-balancing recipes
-                                    </p>
-                                    <a href="#" class="btn btn-sm btn-outline-success">Coming Soon</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="text-center mt-4 pt-4 border-top">
-                            <a href="{% url 'dosha_assessment:quiz_intro' %}" class="btn btn-success me-2">
-                                <i class="bi bi-arrow-repeat me-2"></i>Retake Quiz
-                            </a>
-                            <a href="{% url 'home' %}" class="btn btn-outline-secondary">
-                                <i class="bi bi-house me-2"></i>Back to Home
-                            </a>
+            <div class="col-lg-10 mt-5">
+                <div class="alert alert-light border-0 shadow-sm p-4 rounded-4"
+                    style="background: rgba(255,255,255,0.8); border-left: 5px solid #d4a373 !important;">
+                    <div class="d-flex">
+                        <div class="me-4"><i class="bi bi-info-circle-fill fs-3" style="color: #d4a373;"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #3e2723;">Sacred
+                                Disclaimer</h6>
+                            <p class="small text-muted mb-0" style="font-family: 'Lora', serif;">This assessment
+                                provides spiritual and physical guidance based on Vedic principles. It is a mirror for
+                                self-reflection, not a substitute for clinical medical wisdom. Consult your local healer
+                                or practitioner for chronic ailments.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Disclaimer -->
-                <div class="alert alert-warning mt-4">
-                    <h6 class="alert-heading">⚠️ Important Note</h6>
-                    <p class="small mb-0">
-                        This assessment provides general guidance based on Ayurvedic principles.
-                        For personalized health advice, please consult a qualified Ayurvedic practitioner,
-                        especially if you have medical conditions or are taking medications.
-                    </p>
+                <div class="text-center mt-5">
+                    <a href="{% url 'dosha_assessment:quiz_intro' %}"
+                        class="btn btn-link text-muted text-decoration-none me-4"><i
+                            class="bi bi-arrow-repeat me-2"></i>Retake Quiz</a>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-success px-5 py-3 rounded-pill shadow"
+                        style="font-family: 'Cinzel', serif; background: #1b3a16; border: none;">
+                        Save to the Chronicles
+                    </a>
                 </div>
             </div>
         </div>
@@ -214,16 +227,14 @@
 </section>
 
 <script>
-    // Animate progress bars on page load
     document.addEventListener('DOMContentLoaded', function () {
-        const progressBars = document.querySelectorAll('.progress-bar');
-        progressBars.forEach(bar => {
-            const width = bar.style.width;
-            bar.style.width = '0%';
-            setTimeout(() => {
+        const progressBars = document.querySelectorAll('.dosha-progress');
+        setTimeout(() => {
+            progressBars.forEach(bar => {
+                const width = bar.dataset.width;
                 bar.style.width = width;
-            }, 300);
-        });
+            });
+        }, 500);
     });
 </script>
 {% endblock %}

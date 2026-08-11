@@ -1,18 +1,24 @@
 {% extends 'base.html' %}
-
-{% block title %}Progress History - Tridosha{% endblock %}
+{% block title %}Progress Chronicles - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5 fade-in">
     <div class="container">
-        <div class="row mb-4 align-items-center">
-            <div class="col">
-                <h1 class="display-5 fw-bold">Progress History</h1>
-                <p class="lead text-muted">Weekly summaries of your health journey.</p>
+        <!-- Header -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                    <i class="bi bi-clock-history me-2" style="color: #d4a373;"></i>Chronicles
+                </h1>
+                <p class="lead text-muted" style="font-family: 'Lora', serif;">Trace the path of your journey through
+                    time.</p>
+                <div style="width: 100px; height: 3px; background-color: #d4a373;"></div>
             </div>
-            <div class="col-auto">
-                <a href="{% url 'progress_tracking:dashboard' %}" class="btn btn-outline-primary">
-                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a href="{% url 'progress_tracking:dashboard' %}"
+                    class="btn btn-outline-dark px-4 py-2 rounded-pill shadow-sm transition hover-lift"
+                    style="font-family: 'Cinzel', serif; border-color: #1b3a16; color: #1b3a16;">
+                    <i class="bi bi-arrow-left me-2"></i>Return to Vital Flow
                 </a>
             </div>
         </div>
@@ -20,30 +26,49 @@
         <div class="row">
             <div class="col-lg-8 mx-auto">
                 {% if reports %}
-                <div class="list-group shadow-sm">
+                <div class="vstack gap-4">
                     {% for report in reports %}
                     <a href="{% url 'progress_tracking:report_detail' report.id %}"
-                        class="list-group-item list-group-item-action p-4 border-0 mb-3 rounded hover-shadow transition">
-                        <div class="d-flex w-100 justify-content-between align-items-center mb-1">
-                            <h5 class="mb-1 fw-bold text-primary">
-                                <i class="bi bi-calendar-week me-2"></i>
-                                {{ report.report_start_date|date:"M d" }} - {{ report.report_end_date|date:"M d, Y" }}
-                            </h5>
-                            <small class="text-muted"><i class="bi bi-chevron-right"></i></small>
-                        </div>
-                        <p class="mb-1 text-muted">
-                            Generated on {{ report.generated_at|date:"F j, Y" }}
-                        </p>
-                        <div class="mt-2">
-                            <span class="badge bg-success bg-opacity-10 text-success me-2">
-                                Digestion: {{ report.avg_digestion_score|floatformat:1 }}/5
-                            </span>
-                            <span class="badge bg-info bg-opacity-10 text-info me-2">
-                                Energy: {{ report.avg_energy_level|floatformat:1 }}/5
-                            </span>
-                            <span class="badge bg-warning bg-opacity-10 text-warning">
-                                Mood: {{ report.avg_mood_score|floatformat:1 }}/5
-                            </span>
+                        class="card border-0 shadow-lg ayurvedic-card text-decoration-none transition hover-lift h-100"
+                        style="border: 1px solid #d4a373 !important;">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: #3e2723;">
+                                        Cycle: {{ report.report_start_date|date:"M d" }} - {{
+                                        report.report_end_date|date:"M d, Y" }}
+                                    </h5>
+                                    <p class="small text-muted mb-0" style="font-family: 'Lora', serif;">
+                                        Inscribed on {{ report.generated_at|date:"F j, Y" }}
+                                    </p>
+                                </div>
+                                <i class="bi bi-scroll-fill fs-3" style="color: #d4a373;"></i>
+                            </div>
+
+                            <hr style="border-color: #d4a373; opacity: 0.3;">
+
+                            <div class="row g-2 mt-2 text-center">
+                                <div class="col-4 border-end"
+                                    style="border-color: rgba(212, 163, 115, 0.3) !important;">
+                                    <small class="d-block text-uppercase fw-bold text-muted mb-1"
+                                        style="font-size: 0.65rem; letter-spacing: 1px;">Agni</small>
+                                    <span class="fw-bold fs-5 text-dark" style="font-family: 'Cinzel', serif;">{{
+                                        report.avg_digestion_score|floatformat:1 }}</span>
+                                </div>
+                                <div class="col-4 border-end"
+                                    style="border-color: rgba(212, 163, 115, 0.3) !important;">
+                                    <small class="d-block text-uppercase fw-bold text-muted mb-1"
+                                        style="font-size: 0.65rem; letter-spacing: 1px;">Prana</small>
+                                    <span class="fw-bold fs-5 text-dark" style="font-family: 'Cinzel', serif;">{{
+                                        report.avg_energy_level|floatformat:1 }}</span>
+                                </div>
+                                <div class="col-4">
+                                    <small class="d-block text-uppercase fw-bold text-muted mb-1"
+                                        style="font-size: 0.65rem; letter-spacing: 1px;">Manas</small>
+                                    <span class="fw-bold fs-5 text-dark" style="font-family: 'Cinzel', serif;">{{
+                                        report.avg_mood_score|floatformat:1 }}</span>
+                                </div>
+                            </div>
                         </div>
                     </a>
                     {% endfor %}
@@ -51,12 +76,16 @@
                 {% else %}
                 <div class="text-center py-5">
                     <div class="mb-4">
-                        <i class="bi bi-journal-x text-muted" style="font-size: 4rem;"></i>
+                        <i class="bi bi-journal-album text-muted opacity-25"
+                            style="font-size: 5rem; color: #d4a373;"></i>
                     </div>
-                    <h3>No Reports Yet</h3>
-                    <p class="text-muted mb-4">Complete a weekly check-in to generate your first progress report.</p>
-                    <a href="{% url 'progress_tracking:weekly_checkin' %}" class="btn btn-primary btn-lg">
-                        Start Weekly Check-in
+                    <h3 style="font-family: 'Cinzel', serif; color: #3e2723;">The Scrolls are Empty</h3>
+                    <p class="text-muted mb-4 lead" style="font-family: 'Lora', serif;">Complete a weekly ritual to
+                        inscribe your first chronicle.</p>
+                    <a href="{% url 'progress_tracking:weekly_checkin' %}"
+                        class="btn btn-dark px-5 py-3 rounded-pill shadow-lg transition hover-lift"
+                        style="font-family: 'Cinzel', serif; background: #1b3a16; border-color: #d4a373;">
+                        Begin Ritual
                     </a>
                 </div>
                 {% endif %}
@@ -64,15 +93,4 @@
         </div>
     </div>
 </section>
-
-<style>
-    .hover-shadow:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
-    }
-
-    .transition {
-        transition: all 0.3s ease;
-    }
-</style>
 {% endblock %}

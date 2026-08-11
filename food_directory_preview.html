@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tridosha Design Preview - Food Directory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #fdf6e3 !important;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 Q 30 5, 50 10 T 90 10 T 90 90 T 50 85 T 10 90 Z' fill='none' stroke='%23d4a373' stroke-width='0.2' stroke-opacity='0.2'/%3E%3C/svg%3E"),
+                url("https://www.transparenttextures.com/patterns/parchment.png") !important;
+            background-attachment: fixed !important;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+
+        .ayurvedic-card {
+            background-color: rgba(253, 245, 230, 0.8) !important;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 163, 115, 0.4) !important;
+            border-radius: 12px;
+        }
+
+        .food-card {
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(62, 39, 35, 0.2) !important;
+        }
+
+        .card {
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-5 text-center">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="display-4 fw-bold mb-3" style="color: #1b3a16;">
+                    <i class="bi bi-basket3 me-2" style="color: #d4a373;"></i>Sacred Food Directory
+                </h1>
+                <p class="lead text-muted">
+                    Discover nourishing elements aligned with your constitution
+                </p>
+                <div class="mx-auto mt-4"
+                    style="width: 150px; height: 1px; background: linear-gradient(to right, transparent, #d4a373, transparent);">
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Card -->
+        <div class="row mb-5">
+            <div class="col-md-8 offset-md-2">
+                <div class="card shadow-lg border-0 ayurvedic-card">
+                    <div class="card-body p-4">
+                        <div class="d-flex gap-2">
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control border-0 border-bottom bg-transparent"
+                                    placeholder="Search for foods (e.g. 'Rice', 'Spinach')..."
+                                    style="border-color: rgba(212, 163, 115, 0.4) !important;">
+                            </div>
+                            <button class="btn btn-dark rounded-pill px-4"
+                                style="font-family: 'Cinzel', serif; background: #1b3a16; border-color: #d4a373;">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Category: Grains -->
+        <div class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <h2 class="h3 fw-bold mb-0 me-4" style="color: #1b3a16;">
+                    Grains & Cereals
+                </h2>
+                <div class="flex-grow-1 border-bottom" style="border-color: #d4a373 !important; opacity: 0.3;"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Food Card 1: Basmati Rice (Favor) -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card h-100 border-0 shadow-lg ayurvedic-card food-card"
+                        style="border-left: 4px solid #28a745 !important;">
+
+                        <div class="position-relative overflow-hidden" style="height: 180px;">
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100"
+                                style="background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(27, 58, 22, 0.1)) !important;">
+                                <i class="bi bi-egg-fried display-4 opacity-25" style="color: #d4a373;"></i>
+                            </div>
+
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-success shadow-sm px-3 py-2"
+                                    style="font-family: 'Cinzel', serif;">
+                                    <i class="bi bi-check-circle me-1"></i>Favor
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                                Basmati Rice
+                            </h5>
+                            <p class="small text-muted mb-2 fst-italic" style="font-family: 'Lora', serif;">
+                                Shali Dhanya
+                            </p>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <strong>Effect:</strong> Balances all doshas
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap mt-3">
+                                <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">
+                                    <i class="bi bi-thermometer-half me-1"></i>Cooling
+                                </span>
+                                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning"
+                                    style="font-size: 0.7rem;">
+                                    <i class="bi bi-sun-fill me-1"></i>Warm
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 2: Quinoa (Moderate) -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card h-100 border-0 shadow-lg ayurvedic-card food-card"
+                        style="border-left: 4px solid #ffc107 !important;">
+
+                        <div class="position-relative overflow-hidden" style="height: 180px;">
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100"
+                                style="background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(27, 58, 22, 0.1)) !important;">
+                                <i class="bi bi-egg-fried display-4 opacity-25" style="color: #d4a373;"></i>
+                            </div>
+
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-warning text-dark shadow-sm px-3 py-2"
+                                    style="font-family: 'Cinzel', serif;">
+                                    <i class="bi bi-dash-circle me-1"></i>Moderate
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                                Quinoa
+                            </h5>
+                            <p class="small text-muted mb-2 fst-italic" style="font-family: 'Lora', serif;">
+                                Kinwa
+                            </p>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <strong>Effect:</strong> Slightly increases Vata
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap mt-3">
+                                <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">
+                                    <i class="bi bi-thermometer-half me-1"></i>Heating
+                                </span>
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info"
+                                    style="font-size: 0.7rem;">
+                                    <i class="bi bi-snow2 me-1"></i>Cool
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 3: Wheat (Avoid for some) -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card h-100 border-0 shadow-lg ayurvedic-card food-card"
+                        style="border-left: 4px solid #dc3545 !important;">
+
+                        <div class="position-relative overflow-hidden" style="height: 180px;">
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100"
+                                style="background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(27, 58, 22, 0.1)) !important;">
+                                <i class="bi bi-egg-fried display-4 opacity-25" style="color: #d4a373;"></i>
+                            </div>
+
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-danger shadow-sm px-3 py-2" style="font-family: 'Cinzel', serif;">
+                                    <i class="bi bi-x-circle me-1"></i>Avoid
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                                Refined Wheat
+                            </h5>
+                            <p class="small text-muted mb-2 fst-italic" style="font-family: 'Lora', serif;">
+                                Godhuma
+                            </p>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <strong>Effect:</strong> Increases Kapha
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap mt-3">
+                                <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">
+                                    <i class="bi bi-thermometer-half me-1"></i>Cooling
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 4: Oats (Favor) -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card h-100 border-0 shadow-lg ayurvedic-card food-card"
+                        style="border-left: 4px solid #28a745 !important;">
+
+                        <div class="position-relative overflow-hidden" style="height: 180px;">
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100"
+                                style="background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(27, 58, 22, 0.1)) !important;">
+                                <i class="bi bi-egg-fried display-4 opacity-25" style="color: #d4a373;"></i>
+                            </div>
+
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge bg-success shadow-sm px-3 py-2"
+                                    style="font-family: 'Cinzel', serif;">
+                                    <i class="bi bi-check-circle me-1"></i>Favor
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                                Oats
+                            </h5>
+                            <p class="small text-muted mb-2 fst-italic" style="font-family: 'Lora', serif;">
+                                Jayi
+                            </p>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <strong>Effect:</strong> Balances Kapha
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap mt-3">
+                                <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">
+                                    <i class="bi bi-thermometer-half me-1"></i>Heating
+                                </span>
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info"
+                                    style="font-size: 0.7rem;">
+                                    <i class="bi bi-snow2 me-1"></i>Cool
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-lg border-0 ayurvedic-card">
+                    <div class="card-body p-4 text-center">
+                        <h3 class="mb-3" style="color: #1b3a16;">✨ Design Features</h3>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <i class="bi bi-palette display-4 mb-2" style="color: #d4a373;"></i>
+                                <h5 style="font-family: 'Cinzel', serif;">Ayurvedic Theme</h5>
+                                <p class="small">Parchment background with ancient manuscript aesthetic</p>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-grid-3x3 display-4 mb-2" style="color: #d4a373;"></i>
+                                <h5 style="font-family: 'Cinzel', serif;">Card Layout</h5>
+                                <p class="small">Beautiful responsive grid with hover effects</p>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-badge-vo display-4 mb-2" style="color: #d4a373;"></i>
+                                <h5 style="font-family: 'Cinzel', serif;">Status Badges</h5>
+                                <p class="small">Color-coded recommendations with icons</p>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-phone display-4 mb-2" style="color: #d4a373;"></i>
+                                <h5 style="font-family: 'Cinzel', serif;">Responsive</h5>
+                                <p class="small">Adapts from 1 to 4 columns based on screen size</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

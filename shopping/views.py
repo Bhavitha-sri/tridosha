@@ -7,7 +7,8 @@ from .models import ShoppingList, ShoppingListItem, PantryStaple
 from .utils import generate_shopping_list, get_pantry_staples
 from meal_plans.models import MealPlan
 import csv
-from datetime import datetime
+from django.utils import timezone
+
 
 @login_required
 def shopping_dashboard(request):
@@ -181,7 +182,7 @@ def export_list(request, list_id):
     
     # Create CSV response
     response = HttpResponse(content_type='text/csv')
-    filename = f"shopping_list_{shopping_list.name.replace(' ', '_')}_{datetime.now().strftime('%Y%m%d')}.csv"
+    filename = f"shopping_list_{shopping_list.name.replace(' ', '_')}_{timezone.localtime(timezone.now()).strftime('%Y%m%d')}.csv"
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
     
     writer = csv.writer(response)

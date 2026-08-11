@@ -45,20 +45,20 @@ def calculate_food_score(food, dosha_status, season=None):
     
     # Primary Dosha Impact (Weight: 2x)
     if primary == 'vata':
-        score -= (food.vata_effect * 2)
+        score += (food.vata_effect * 2)
     elif primary == 'pitta':
-        score -= (food.pitta_effect * 2)
+        score += (food.pitta_effect * 2)
     elif primary == 'kapha':
-        score -= (food.kapha_effect * 2)
+        score += (food.kapha_effect * 2)
         
     # Secondary Dosha Impact (Weight: 1x)
     if secondary:
         if secondary == 'vata':
-            score -= food.vata_effect
+            score += food.vata_effect
         elif secondary == 'pitta':
-            score -= food.pitta_effect
+            score += food.pitta_effect
         elif secondary == 'kapha':
-            score -= food.kapha_effect
+            score += food.kapha_effect
             
     # 2. Seasonal Impact (Weight: 1.5x)
     if season:
@@ -130,16 +130,32 @@ def get_personalized_recommendations(user):
         item = {
             'food': food,
             'score': score,
-            'reason': [],
+            'reasons': [],
             'dosha_effect': 'Neutral'
         }
         
         # Determine Dosha Effect Description for UI
-        primary_effect = getattr(food, f"{dosha_status['primary']}_effect")
+        primary_attr = f"{dosha_status['primary']}_effect"
+        primary_effect = getattr(food, primary_attr)
+        
         if primary_effect > 0:
-            item['dosha_effect'] = f"Aggravates {dosha_status['primary'].title()}"
-        elif primary_effect < 0:
             item['dosha_effect'] = f"Balances {dosha_status['primary'].title()}"
+            item['reasons'].append(f"Excellent for balancing {dosha_status['primary'].title()}.")
+        elif primary_effect < 0:
+            item['dosha_effect'] = f"Increases {dosha_status['primary'].title()}"
+            item['reasons'].append(f"May aggravate {dosha_status['primary'].title()} imbalances.")
+        
+        # Seasonal reason
+        if season:
+            is_good = False
+            if season == 'spring' and food.good_for_spring: is_good = True
+            elif season == 'summer' and food.good_for_summer: is_good = True
+            elif season == 'monsoon' and food.good_for_monsoon: is_good = True
+            elif season in ['autumn', 'early_winter', 'late_winter']:
+                if food.good_for_autumn or food.good_for_winter: is_good = True
+            
+            if is_good:
+                item['reasons'].append(f"Perfectly suited for the {season.replace('_', ' ').title()} climate.")
         
         if score >= 1.5:
             recommendations['favor'].append(item)

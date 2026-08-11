@@ -3,31 +3,38 @@
 {% block title %}My Health Progress - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5 fade-in">
     <div class="container">
         <!-- Header -->
-        <div class="d-flex justify-content-between align-items-center mb-5">
-            <div>
-                <h1 class="display-6 fw-bold text-success mb-1">
-                    <i class="bi bi-graph-up-arrow me-2"></i>My Progress
+        <div class="row mb-5 align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-4 fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #1b3a16;">
+                    <i class="bi bi-activity me-2" style="color: #d4a373;"></i>Vital Flow
                 </h1>
-                <p class="text-muted mb-0">Track your Ayurvedic journey and health improvements.</p>
+                <p class="lead text-muted" style="font-family: 'Lora', serif;">Observe the subtle shifts in your ancient
+                    rhythm.</p>
+                <div class="" style="width: 100px; height: 3px; background-color: #d4a373;"></div>
             </div>
-            <div>
+            <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
                 {% if has_logged_today %}
-                <span class="btn btn-outline-secondary disabled">
-                    <i class="bi bi-check-circle-fill me-2"></i>Logged Today
+                <span class="btn btn-outline-success disabled px-4 py-2 rounded-pill">
+                    <i class="bi bi-shield-check me-2"></i>Cycle Recorded
                 </span>
                 {% else %}
-                <a href="{% url 'progress_tracking:log_symptoms' %}" class="btn btn-success shadow">
-                    <i class="bi bi-plus-lg me-2"></i>Log Today
+                <a href="{% url 'progress_tracking:log_symptoms' %}"
+                    class="btn btn-dark shadow-lg px-4 py-2 rounded-pill transition hover-lift"
+                    style="font-family: 'Cinzel', serif; background: #1b3a16; border-color: #d4a373;">
+                    <i class="bi bi-feather me-2"></i>Record Log
                 </a>
                 {% endif %}
-                <a href="{% url 'progress_tracking:weekly_checkin' %}" class="btn btn-outline-primary ms-2">
-                    <i class="bi bi-clipboard-check me-2"></i>Weekly Check-in
+                <a href="{% url 'progress_tracking:weekly_checkin' %}"
+                    class="btn btn-outline-dark ms-2 px-4 py-2 rounded-pill shadow-sm"
+                    style="font-family: 'Cinzel', serif;">
+                    <i class="bi bi-calendar3 me-2"></i>Weekly Ritual
                 </a>
-                <a href="{% url 'progress_tracking:history' %}" class="btn btn-outline-secondary ms-2">
-                    <i class="bi bi-clock-history me-2"></i>History
+                <a href="{% url 'progress_tracking:history' %}" class="btn btn-link text-muted ms-2"
+                    style="font-family: 'Lora', serif; text-decoration: none;">
+                    <i class="bi bi-clock-history me-1"></i>Chronicles
                 </a>
             </div>
         </div>
@@ -35,118 +42,140 @@
         <div class="row g-4">
             <!-- Stats Cards -->
             <div class="col-lg-8">
-                <div class="row g-3 mb-4">
+                <div class="row g-4 mb-5">
                     <div class="col-md-3 col-6">
-                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                        <div class="card border-0 shadow-lg text-center h-100 py-4 ayurvedic-card"
+                            style="border: 1px solid #d4a373 !important;">
                             <div class="card-body">
-                                <h6 class="text-muted text-uppercase small fw-bold">Digestion</h6>
-                                <h2 class="display-6 fw-bold text-primary mb-1">
+                                <h6 class="text-muted text-uppercase small fw-bold mb-3 ls-1"
+                                    style="font-size: 0.65rem;">Agni</h6>
+                                <h2 class="display-5 fw-bold mb-1"
+                                    style="font-family: 'Cinzel', serif; color: #3e2723;">
                                     {{ stats.avg_digestion|default:"-"|floatformat:1 }}
                                 </h2>
-                                <small class="text-muted">Avg / 5</small>
+                                <small class="text-muted" style="font-family: 'Lora', serif;">Digestion</small>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
-                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                        <div class="card border-0 shadow-lg text-center h-100 py-4 ayurvedic-card"
+                            style="border: 1px solid #d4a373 !important;">
                             <div class="card-body">
-                                <h6 class="text-muted text-uppercase small fw-bold">Energy</h6>
-                                <h2 class="display-6 fw-bold text-warning mb-1">
+                                <h6 class="text-muted text-uppercase small fw-bold mb-3 ls-1"
+                                    style="font-size: 0.65rem;">Prana</h6>
+                                <h2 class="display-5 fw-bold mb-1"
+                                    style="font-family: 'Cinzel', serif; color: #3e2723;">
                                     {{ stats.avg_energy|default:"-"|floatformat:1 }}
                                 </h2>
-                                <small class="text-muted">Avg / 5</small>
+                                <small class="text-muted" style="font-family: 'Lora', serif;">Energy</small>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
-                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                        <div class="card border-0 shadow-lg text-center h-100 py-4 ayurvedic-card"
+                            style="border: 1px solid #d4a373 !important;">
                             <div class="card-body">
-                                <h6 class="text-muted text-uppercase small fw-bold">Sleep</h6>
-                                <h2 class="display-6 fw-bold text-info mb-1">
+                                <h6 class="text-muted text-uppercase small fw-bold mb-3 ls-1"
+                                    style="font-size: 0.65rem;">Nidra</h6>
+                                <h2 class="display-5 fw-bold mb-1"
+                                    style="font-family: 'Cinzel', serif; color: #3e2723;">
                                     {{ stats.avg_sleep|default:"-"|floatformat:1 }}
                                 </h2>
-                                <small class="text-muted">Avg / 5</small>
+                                <small class="text-muted" style="font-family: 'Lora', serif;">Sleep</small>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
-                        <div class="card border-0 shadow-sm text-center h-100 py-3">
+                        <div class="card border-0 shadow-lg text-center h-100 py-4 ayurvedic-card"
+                            style="border: 1px solid #d4a373 !important;">
                             <div class="card-body">
-                                <h6 class="text-muted text-uppercase small fw-bold">Mood</h6>
-                                <h2 class="display-6 fw-bold text-success mb-1">
+                                <h6 class="text-muted text-uppercase small fw-bold mb-3 ls-1"
+                                    style="font-size: 0.65rem;">Manas</h6>
+                                <h2 class="display-5 fw-bold mb-1"
+                                    style="font-family: 'Cinzel', serif; color: #3e2723;">
                                     {{ stats.avg_mood|default:"-"|floatformat:1 }}
                                 </h2>
-                                <small class="text-muted">Avg / 5</small>
+                                <small class="text-muted" style="font-family: 'Lora', serif;">Mood</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Wellness Chart -->
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0 fw-bold">Wellness Trends (Last 14 Days)</h5>
-                        <div class="small text-muted">1 = Poor, 5 = Excellent</div>
+                <div class="card border-0 shadow-lg mb-5 ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div
+                        class="card-header bg-transparent py-4 px-4 border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #3e2723;">Vitality Cycles
+                            (14 Days)</h5>
+                        <div class="badge bg-success bg-opacity-10 text-success px-3 py-2"
+                            style="font-family: 'Cinzel', serif;">Ojas Trends</div>
                     </div>
-                    <div class="card-body">
-                        <canvas id="wellnessChart" style="max-height: 300px;"></canvas>
+                    <div class="card-body p-4">
+                        <div style="height: 350px;">
+                            <canvas id="wellnessChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Recent Logs -->
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-white py-3 border-0">
-                        <h5 class="mb-0 fw-bold">Recent Logs</h5>
+                <div class="card border-0 shadow-lg ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div class="card-header bg-transparent py-4 border-0 text-center">
+                        <h5 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #3e2723;">Sacred Registry
+                        </h5>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-hover mb-0 align-middle">
-                            <thead class="table-light">
+                        <table class="table table-hover mb-0 align-middle" style="font-family: 'Lora', serif;">
+                            <thead class="bg-light opacity-50">
                                 <tr>
-                                    <th>Date</th>
-                                    <th>Digestion</th>
-                                    <th>Energy</th>
-                                    <th>Sleep</th>
-                                    <th>Symptoms</th>
+                                    <th class="ps-4">Cycle Date</th>
+                                    <th>Agni Potency</th>
+                                    <th>Prana Flow</th>
+                                    <th>Nidra Rest</th>
+                                    <th>Observations</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody class="bg-transparent">
                                 {% for log in recent_logs %}
-                                <tr>
-                                    <td>{{ log.log_date|date:"M d" }}</td>
+                                <tr class="bg-transparent">
+                                    <td class="ps-4 fw-bold" style="font-family: 'Cinzel', serif;">{{
+                                        log.log_date|date:"M d" }}</td>
                                     <td>
-                                        <div class="progress" style="height: 6px; width: 60px;">
-                                            <div class="progress-bar bg-primary"
+                                        <div class="progress"
+                                            style="height: 4px; width: 60px; background: rgba(0,0,0,0.05);">
+                                            <div class="progress-bar bg-success"
                                                 style="width: {% widthratio log.digestion_score 5 100 %}%"></div>
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="progress" style="height: 6px; width: 60px;">
+                                        <div class="progress"
+                                            style="height: 4px; width: 60px; background: rgba(0,0,0,0.05);">
                                             <div class="progress-bar bg-warning"
                                                 style="width: {% widthratio log.energy_level 5 100 %}%"></div>
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="progress" style="height: 6px; width: 60px;">
+                                        <div class="progress"
+                                            style="height: 4px; width: 60px; background: rgba(0,0,0,0.05);">
                                             <div class="progress-bar bg-info"
                                                 style="width: {% widthratio log.sleep_quality 5 100 %}%"></div>
                                         </div>
                                     </td>
                                     <td>
                                         {% if log.has_bloating %}<span
-                                            class="badge bg-light text-dark border me-1">Bloating</span>{% endif %}
+                                            class="badge bg-white text-dark border-0 shadow-sm me-1 px-2">Bloating</span>{% endif %}
                                         {% if log.has_gas %}<span
-                                            class="badge bg-light text-dark border me-1">Gas</span>{% endif %}
+                                            class="badge bg-white text-dark border-0 shadow-sm me-1 px-2">Gas</span>{% endif %}
                                         {% if log.has_acidity %}<span
-                                            class="badge bg-light text-dark border">Acidity</span>{% endif %}
+                                            class="badge bg-white text-dark border-0 shadow-sm px-2">Acidity</span>{% endif %}
                                         {% if not log.has_bloating and not log.has_gas and not log.has_acidity %}
-                                        <small class="text-muted">-</small>
+                                        <small class="text-muted opacity-50">Quiet</small>
                                         {% endif %}
                                     </td>
                                 </tr>
                                 {% empty %}
                                 <tr>
-                                    <td colspan="5" class="text-center py-4 text-muted">
-                                        No logs yet. Start today!
+                                    <td colspan="5" class="text-center py-5 text-muted fst-italic">
+                                        The registry is empty. Begin your record today.
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -159,21 +188,29 @@
             <!-- Milestones Sidebar -->
             <div class="col-lg-4">
                 <!-- Milestones -->
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-header bg-warning bg-opacity-10 border-0 py-3">
-                        <h5 class="mb-0 fw-bold"><i class="bi bi-trophy-fill text-warning me-2"></i>Achievements</h5>
+                <div class="card border-0 shadow-lg ayurvedic-card" style="border: 1px solid #d4a373 !important;">
+                    <div class="card-header bg-transparent py-4 border-0 text-center">
+                        <h5 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #b8860b;"><i
+                                class="bi bi-star-fill me-2"></i>Achievements</h5>
                     </div>
-                    <div class="list-group list-group-flush">
+                    <div class="list-group list-group-flush bg-transparent p-3">
                         {% for m in milestones %}
-                        <div class="list-group-item p-3 border-0 border-bottom">
-                            <h6 class="fw-bold mb-1">{{ m.title }}</h6>
-                            <p class="small text-muted mb-0">{{ m.description }}</p>
-                            <small class="text-muted xsmall">{{ m.achieved_at|date:"M d, Y" }}</small>
+                        <div class="list-group-item p-4 mb-3 rounded-4 bg-white bg-opacity-50 border shadow-sm transition hover-lift"
+                            style="border-color: rgba(212, 163, 115, 0.3) !important;">
+                            <h6 class="fw-bold mb-2" style="font-family: 'Cinzel', serif; color: #1b3a16;">{{ m.title }}
+                            </h6>
+                            <p class="small text-muted mb-2" style="font-family: 'Lora', serif; line-height: 1.4;">{{
+                                m.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted xsmall" style="font-size: 0.65rem;">{{ m.achieved_at|date:"M d,
+                                    Y" }}</small>
+                                <i class="bi bi-shield-check text-success"></i>
+                            </div>
                         </div>
                         {% empty %}
-                        <div class="p-4 text-center text-muted">
-                            <i class="bi bi-award display-4 opacity-25"></i>
-                            <p class="mt-2 small">Track consistently to unlock milestones!</p>
+                        <div class="p-5 text-center text-muted">
+                            <i class="bi bi-award display-1 opacity-10 mb-3" style="color: #d4a373;"></i>
+                            <p class="small fst-italic">Consistently record your flow to unlock ancient honors.</p>
                         </div>
                         {% endfor %}
                     </div>

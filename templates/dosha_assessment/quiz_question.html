@@ -1,114 +1,178 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Question {{ question_number }} of {{ total_questions }} - Dosha Quiz{% endblock %}
+{% block title %}Sacred Inquiry {{ question_number }} - Tridosha{% endblock %}
 
 {% block extra_css %}
 <style>
     .quiz-container {
-        max-width: 800px;
+        max-width: 850px;
         margin: 0 auto;
     }
 
-    .progress-bar-custom {
-        height: 8px;
-        border-radius: 10px;
+    .progress-sacred {
+        height: 6px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.05);
+        overflow: hidden;
     }
 
-    .option-card {
+    .progress-sacred-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #d4a373, #1b3a16);
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-sacred-card {
         cursor: pointer;
         transition: all 0.3s ease;
-        border: 2px solid #e0e0e0;
+        border: 1px solid #e0e0e0;
+        background: white;
+        border-radius: 15px;
+        position: relative;
     }
 
-    .option-card:hover {
+    .option-sacred-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        border-color: #28a745;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border-color: #d4a373;
     }
 
-    .option-card.selected {
-        border-color: #28a745;
-        background-color: #e8f5e9;
+    .option-sacred-card.selected {
+        border-color: #1b3a16;
+        background-color: #fdfaf6;
+        box-shadow: 0 5px 15px rgba(27, 58, 22, 0.1);
     }
 
-    .option-card input[type="radio"] {
-        width: 20px;
-        height: 20px;
+    .option-sacred-card.selected::after {
+        content: "✨";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .question-glow {
+        color: #1b3a16;
+        font-family: 'Cinzel', serif;
+        line-height: 1.4;
+    }
+
+    .btn-sacred {
+        background: #1b3a16;
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-family: 'Cinzel', serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-sacred:hover {
+        background: #0d210a;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        color: white;
+    }
+
+    .btn-sacred-outline {
+        border: 1px solid #d4a373;
+        color: #3e2723;
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-family: 'Cinzel', serif;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .btn-sacred-outline:hover {
+        background: #fdfaf6;
+        border-color: #1b3a16;
+        color: #1b3a16;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5 fade-in ayurvedic-bg">
     <div class="container quiz-container">
-        <!-- Progress Bar -->
-        <div class="mb-4">
-            <div class="d-flex justify-content-between mb-2">
-                <small class="text-muted">Question {{ question_number }} of {{ total_questions }}</small>
-                <small class="text-muted">{{ progress_percentage }}% Complete</small>
-            </div>
-            <div class="progress progress-bar-custom">
-                <div class="progress-bar bg-success" role="progressbar" style="width: {{ progress_percentage }}%"
-                    aria-valuenow="{{ progress_percentage }}" aria-valuemin="0" aria-valuemax="100">
+        <!-- Sacred Progress Meta -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-8">
+                <span class="text-uppercase ls-2 small text-muted fw-bold" style="font-family: 'Cinzel', serif;">
+                    Inquiry {{ question_number }} of {{ total_questions }}
+                </span>
+                <div class="progress-sacred mt-2" style="width: 200px;">
+                    <div class="progress-sacred-bar" style="width: 0%;" data-width="{{ progress_percentage }}%"></div>
                 </div>
+            </div>
+            <div class="col-4 text-end">
+                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill"
+                    style="font-family: 'Lora', serif; font-style: italic;">
+                    {{ question.category.name }}
+                </span>
             </div>
         </div>
 
-        <!-- Question Card -->
-        <div class="card shadow-lg border-0 mb-4">
-            <div class="card-body p-5">
-                <!-- Category Badge -->
-                <span class="badge bg-info mb-3">{{ question.category.name }}</span>
-
-                <!-- Question Text -->
-                <h3 class="mb-4">{{ question.text }}</h3>
-
-                <!-- Explanation (if available) -->
-                {% if question.explanation %}
-                <div class="alert alert-light border-0 mb-4">
-                    <small class="text-muted"><i class="bi bi-info-circle me-1"></i>{{ question.explanation }}</small>
+        <!-- Question Wisdom Card -->
+        <div class="card ayurvedic-card shadow-lg border-0 mb-5 overflow-visible">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-5">
+                    <div class="display-6 mb-4 opacity-50">🏺</div>
+                    <h2 class="question-glow fw-bold mb-4">{{ question.text }}</h2>
+                    {% if question.explanation %}
+                    <p class="text-muted italic small mb-0 mx-auto"
+                        style="max-width: 600px; font-family: 'Lora', serif;">
+                        <i class="bi bi-info-circle me-2" style="color: #d4a373;"></i>{{ question.explanation }}
+                    </p>
+                    {% endif %}
                 </div>
-                {% endif %}
 
-                <!-- Answer Options Form -->
-                <form method="post" id="quizForm">
+                <!-- Revelation Form -->
+                <form method="post" id="sacredQuizForm">
                     {% csrf_token %}
-                    <div class="row g-3">
+                    <div class="row g-4">
                         {% for option in question.options.all %}
+                        {% with prev_id=previous_answer.selected_option|default:0 %}
                         <div class="col-12">
                             <label
-                                class="option-card card mb-0 p-4 {% if previous_answer and previous_answer.selected_option == option.id|stringformat:'s' %} selected{% endif %}"
-                                for="option_{{ option.id }}">
-                                <div class="d-flex align-items-start">
-                                    <input type="radio" name="selected_option" value="{{ option.id }}"
-                                        id="option_{{ option.id }}" class="me-3 mt-1" required {% if previous_answer and
-                                        previous_answer.selected_option==option.id|stringformat:'s' %}checked{% endif
-                                        %}>
+                                class="option-sacred-card card p-4 mb-0 {% if prev_id == option.id %} selected{% endif %}"
+                                for="opt_{{ option.id }}">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-4 shadow-sm rounded-circle d-flex align-items-center justify-content-center bg-light"
+                                        style="width: 30px; height: 30px; min-width: 30px;">
+                                        <input type="radio" name="selected_option" value="{{ option.id }}"
+                                            id="opt_{{ option.id }}" class="form-check-input m-0 border-success"
+                                            required {% if prev_id == option.id %}checked{% endif %}>
+                                    </div>
                                     <div class="flex-grow-1">
-                                        <p class="mb-0">{{ option.text }}</p>
+                                        <h6 class="mb-0 fw-medium" style="font-family: 'Lora', serif;">{{ option.text }}
+                                        </h6>
                                     </div>
                                 </div>
                             </label>
                         </div>
+                        {% endwith %}
                         {% endfor %}
                     </div>
 
-                    <!-- Navigation Buttons -->
-                    <div class="d-flex justify-content-between mt-4 pt-4 border-top">
+                    <!-- Astral Navigation -->
+                    <div class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top">
                         {% if can_go_back %}
                         <a href="{% url 'dosha_assessment:quiz_question' assessment.id question_number|add:'-1' %}"
-                            class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left me-2"></i>Previous
+                            class="btn-sacred-outline">
+                            <i class="bi bi-arrow-left me-2"></i>Retreat
                         </a>
                         {% else %}
-                        <span></span>
+                        <div style="width: 140px;"></div>
                         {% endif %}
 
-                        <button type="submit" class="btn btn-success btn-lg px-5">
-                            {% if question_number < total_questions %} Next <i class="bi bi-arrow-right ms-2"></i>
+                        <button type="submit" class="btn-sacred">
+                            {% if question_number < total_questions %} Advance <i class="bi bi-arrow-right ms-2"></i>
                                 {% else %}
-                                See Results <i class="bi bi-check-circle ms-2"></i>
+                                Finalize Revelation <i class="bi bi-check2-circle ms-2"></i>
                                 {% endif %}
                         </button>
                     </div>
@@ -116,22 +180,33 @@
             </div>
         </div>
 
-        <!-- Help Text -->
-        <p class="text-center text-muted small">
-            <i class="bi bi-lightbulb me-1"></i>
-            Choose the option that best describes you most of the time
-        </p>
+        <div class="text-center">
+            <p class="text-muted small" style="font-family: 'Lora', serif; opacity: 0.6;">
+                Reflect deeply. The first whisper of your soul is often the truest.
+            </p>
+        </div>
     </div>
 </section>
-{% endblock %}
 
-{% block extra_js %}
 <script>
-    document.querySelectorAll('.option-card').forEach(card => {
-        card.addEventListener('click', function () {
-            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-            this.classList.add('selected');
-            this.querySelector('input[type="radio"]').checked = true;
+    document.addEventListener('DOMContentLoaded', function () {
+        // Animate progress
+        const bar = document.querySelector('.progress-sacred-bar');
+        if (bar) {
+            setTimeout(() => {
+                bar.style.width = bar.dataset.width;
+            }, 300);
+        }
+
+        // Option selection
+        const cards = document.querySelectorAll('.option-sacred-card');
+        cards.forEach(card => {
+            card.addEventListener('click', function () {
+                cards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+            });
         });
     });
 </script>

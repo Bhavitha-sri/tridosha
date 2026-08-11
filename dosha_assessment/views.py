@@ -16,8 +16,10 @@ def start_quiz(request):
     if request.user.is_authenticated:
         assessment = Assessment.objects.create(user=request.user)
     else:
-        # For anonymous users, use session
-        assessment = Assessment.objects.create(session_key=request.session.session_key or request.session.create())
+        # For anonymous users, ensure session exists
+        if not request.session.session_key:
+            request.session.create()
+        assessment = Assessment.objects.create(session_key=request.session.session_key)
     
     return redirect('dosha_assessment:quiz_question', assessment_id=assessment.id, question_number=1)
 

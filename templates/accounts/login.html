@@ -4,7 +4,7 @@
 {% block title %}Log In - Tridosha{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
+<section class="py-5">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-6 col-lg-5">
@@ -20,6 +20,10 @@
                             {{ form|crispy }}
                             <div class="d-grid mt-4">
                                 <button type="submit" class="btn btn-primary btn-lg">Log In</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="{% url 'accounts:password_reset' %}" class="small text-muted">Forgot your
+                                    password?</a>
                             </div>
                         </form>
 

@@ -9,6 +9,7 @@ from diet_recommendations.models import Food
 from recipes.models import Recipe, RecipeTag
 from seasonal_guidance.models import SeasonalGuidance, DailyRoutine
 from shopping.models import PantryStaple
+from datetime import timedelta
 from django.utils import timezone
 
 def populate_foods():
@@ -244,7 +245,7 @@ def populate_meal_plans():
         defaults={
             'notes': 'A simple kitchari cleanse.',
             'start_date': timezone.now().date(),
-            'end_date': timezone.now().date() + timezone.timedelta(days=7)
+            'end_date': timezone.now().date() + timedelta(days=7)
         }
     )
     

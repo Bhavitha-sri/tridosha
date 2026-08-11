@@ -109,7 +109,14 @@ def recipe_detail(request, recipe_id):
     recipe.save()
     
     # Instructions processing (split by newlines)
-    instructions_list = [step.strip() for step in recipe.instructions.split('\n') if step.strip()]
+    # Instructions processing (split by newlines and clean up redundant numbering)
+    import re
+    instructions_raw = [step.strip() for step in recipe.instructions.split('\n') if step.strip()]
+    instructions_list = []
+    for step in instructions_raw:
+        # Remove leading "1. " or "1) " patterns if they exist
+        clean_step = re.sub(r'^\d+[\.\)]\s*', '', step)
+        instructions_list.append(clean_step)
     ingredients_list = [ing.strip() for ing in recipe.ingredients.split('\n') if ing.strip()]
     
     context = {

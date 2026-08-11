@@ -9,7 +9,7 @@ from .utils import calculate_weekly_averages, check_milestones, generate_weekly_
 @login_required
 def tracking_dashboard(request):
     """Main progress tracking dashboard"""
-    today = timezone.now().date()
+    today = timezone.localdate()
     
     # Check if logged today
     has_logged_today = SymptomLog.objects.filter(user=request.user, log_date=today).exists()
@@ -70,7 +70,7 @@ def tracking_dashboard(request):
 @login_required
 def log_symptoms(request):
     """Log daily symptoms"""
-    today = timezone.now().date()
+    today = timezone.localdate()
     
     # Check if already logged; if so, edit existing
     try:
@@ -104,9 +104,9 @@ def weekly_checkin(request):
             checkin = form.save(commit=False)
             checkin.user = request.user
             # Set dates based on logic (current week)
-            today = timezone.now().date()
+            today = timezone.localdate()
             checkin.week_end_date = today
-            checkin.week_start_date = today - timezone.timedelta(days=6)
+            checkin.week_start_date = today - timedelta(days=6)
             checkin.save()
             
             # Generate report
